@@ -14,7 +14,7 @@ Single-page research portfolio, ready for GitHub Pages.
 Search `index.html` for `EDIT:`
 
 - **Publications:** a selection of 21 papers (sourced from OpenAlex) is already in place; adjust as you wish.
-- **Email:** add a mailto link in the Contact section if you want one.
+
 
 ## Structure
 
