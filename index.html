@@ -35,7 +35,7 @@
 
   /* Hero */
   .hero{background:var(--navy);color:#e9eef4;position:relative;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:84px}
   .hero h1{font-size:clamp(2.1rem,4.2vw,3.1rem);color:#fff;margin-bottom:.3em}
   .hero .role{font-size:1.05rem;color:#b9c7d6;margin-bottom:1.4em}
   .hero p.lead{font-size:1.12rem;color:#dbe3ec;max-width:620px}
@@ -46,7 +46,9 @@
   .btn-primary{background:var(--copper);color:#fff}
   .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
   .btn:hover{text-decoration:none;opacity:.92}
-  .motif{width:100%;max-width:360px;justify-self:center;opacity:.95}
+  .hero-fig{margin:0;justify-self:center;width:100%;max-width:480px}
+  .hero-fig img{display:block;width:100%;height:auto;background:#fff;border-radius:12px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .hero-fig figcaption{margin-top:10px;font-size:.82rem;color:#b9c7d6;text-align:center}
 
   /* Sections */
   section{padding:76px 0;border-bottom:1px solid var(--line)}
@@ -110,7 +112,7 @@
 
   @media (max-width:900px){
     .hero .wrap{grid-template-columns:1fr}
-    .motif{display:none}
+    .hero-fig{max-width:560px}
     .grid{grid-template-columns:1fr 1fr}
     .theme{grid-template-columns:1fr;gap:18px}
     .methods{grid-template-columns:1fr 1fr}
@@ -161,22 +163,10 @@
         <a class="btn btn-ghost" href="#students">Prospective students</a>
       </div>
     </div>
-    <!-- Decorative stator/rotor motif -->
-    <svg class="motif" viewBox="0 0 300 300" aria-hidden="true">
-      <defs>
-        <radialGradient id="g" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#1d6f78" stop-opacity=".35"/>
-          <stop offset="100%" stop-color="#0f2a44" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="150" cy="150" r="148" fill="url(#g)"/>
-      <circle cx="150" cy="150" r="130" fill="none" stroke="#5f7a96" stroke-width="2"/>
-      <circle cx="150" cy="150" r="96" fill="none" stroke="#5f7a96" stroke-width="2"/>
-      <g id="slots" stroke="#8aa2ba" stroke-width="2"></g>
-      <circle cx="150" cy="150" r="88" fill="#163a5c" stroke="#b5652b" stroke-width="2"/>
-      <g id="poles"></g>
-      <circle cx="150" cy="150" r="16" fill="#0f2a44" stroke="#8aa2ba" stroke-width="2"/>
-    </svg>
+    <figure class="hero-fig">
+      <img src="images/hybrid-vfm-exploded.png" alt="Exploded view of the axially segmented parallel hybrid variable-flux machine: Prius-type IPM rotor section, shared stator, and variable-flux rotor section with AlNiCo magnets">
+      <figcaption>Axially segmented parallel hybrid variable-flux machine (ICEM 2026)</figcaption>
+    </figure>
   </div>
 </div>
 
@@ -501,22 +491,7 @@
 </footer>
 
 <script>
-  // Decorative stator slots and rotor poles
   (function(){
-    var ns="http://www.w3.org/2000/svg", s=document.getElementById('slots'), p=document.getElementById('poles');
-    for(var i=0;i<36;i++){
-      var a=i*Math.PI*2/36, l=document.createElementNS(ns,'line');
-      l.setAttribute('x1',150+98*Math.cos(a)); l.setAttribute('y1',150+98*Math.sin(a));
-      l.setAttribute('x2',150+124*Math.cos(a)); l.setAttribute('y2',150+124*Math.sin(a));
-      s.appendChild(l);
-    }
-    for(var j=0;j<4;j++){
-      var b=j*Math.PI/2+Math.PI/4, r=document.createElementNS(ns,'rect');
-      r.setAttribute('x',-22); r.setAttribute('y',-6); r.setAttribute('width',44); r.setAttribute('height',12);
-      r.setAttribute('fill', j%2 ? '#1d6f78' : '#b5652b');
-      r.setAttribute('transform','translate('+(150+56*Math.cos(b))+','+(150+56*Math.sin(b))+') rotate('+(b*180/Math.PI+90)+')');
-      p.appendChild(r);
-    }
     document.getElementById('yr').textContent=new Date().getFullYear();
     document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
   })();
