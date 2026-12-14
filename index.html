@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesedi Masisi | Electric Machines, Drives and Transportation Electrification</title>
+<meta name="description" content="Research portfolio of Prof. Lesedi Masisi, University of the Witwatersrand: electric machine design, power electronic drives, transportation electrification, grid integration and data-driven methods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14202e; --ink-soft:#3d4b5c; --muted:#6b7887;
+    --bg:#fbfaf7; --panel:#ffffff; --line:#e4e1da;
+    --navy:#0f2a44; --teal:#1d6f78; --copper:#b5652b; --copper-soft:#f4e7dc;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+  h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* Navigation */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:"Source Serif 4",serif;font-weight:700;color:var(--navy);font-size:1.1rem}
+  .brand span{color:var(--copper)}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+  nav a{color:var(--ink-soft);font-size:.92rem;font-weight:500}
+  nav a:hover{color:var(--copper);text-decoration:none}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:1rem;cursor:pointer}
+
+  /* Hero */
+  .hero{background:var(--navy);color:#e9eef4;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .hero h1{font-size:clamp(2.1rem,4.2vw,3.1rem);color:#fff;margin-bottom:.3em}
+  .hero .role{font-size:1.05rem;color:#b9c7d6;margin-bottom:1.4em}
+  .hero p.lead{font-size:1.12rem;color:#dbe3ec;max-width:620px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .badge{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:.82rem;color:#dbe3ec}
+  .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:6px;font-weight:600;font-size:.93rem}
+  .btn-primary{background:var(--copper);color:#fff}
+  .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .motif{width:100%;max-width:360px;justify-self:center;opacity:.95}
+
+  /* Sections */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:10px}
+  h2{font-size:clamp(1.7rem,3vw,2.2rem);color:var(--navy)}
+  .intro{max-width:760px;color:var(--ink-soft);font-size:1.05rem}
+
+  /* Overview grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+  .card:hover{box-shadow:0 8px 24px rgba(15,42,68,.08);transform:translateY(-2px)}
+  .card .num{font-family:"Source Serif 4",serif;color:var(--copper);font-weight:700;font-size:.95rem}
+  .card h3{font-size:1.2rem;color:var(--navy);margin-top:6px}
+  .card p{color:var(--ink-soft);font-size:.94rem;flex:1}
+  .card a.more{font-weight:600;font-size:.9rem;margin-top:8px}
+
+  /* Theme detail */
+  .theme{display:grid;grid-template-columns:280px 1fr;gap:44px;padding:48px 0;border-top:1px solid var(--line)}
+  .theme:first-of-type{border-top:none}
+  .theme-head .num{font-family:"Source Serif 4",serif;font-size:2.6rem;color:var(--copper);font-weight:700;line-height:1}
+  .theme-head h3{font-size:1.5rem;color:var(--navy);margin-top:10px}
+  .theme-head p{color:var(--muted);font-size:.93rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{background:var(--copper-soft);color:#7a3f14;font-size:.76rem;padding:3px 9px;border-radius:4px;font-weight:500}
+  .sub{margin-bottom:26px}
+  .sub h4{font-size:1.1rem;color:var(--ink);margin-bottom:.35em}
+  .sub p{margin:0 0 .5em;color:var(--ink-soft)}
+  .status{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;font-family:Inter,sans-serif}
+  .s-active{background:#e1f0ef;color:var(--teal)}
+  .s-pub{background:#e7ebf3;color:var(--navy)}
+  .s-new{background:var(--copper-soft);color:#7a3f14}
+
+  /* Methods */
+  .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+  .method{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .method h4{font-size:1rem;color:var(--navy)}
+  .method ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.92rem}
+
+  /* Two-column lists */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .list li strong{color:var(--navy);display:block}
+  .list li span{color:var(--ink-soft);font-size:.94rem}
+
+  .callout{background:var(--navy);color:#e9eef4;border-radius:12px;padding:32px;margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .callout h3{color:#fff;margin:0 0 .3em}
+  .callout p{margin:0;color:#c9d4e0}
+
+  .pubs{margin-top:28px}
+  .pub-theme{font-size:1.15rem;color:var(--navy);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--copper-soft)}
+  .pub-theme span{color:var(--copper);margin-right:8px}
+  .pub-list{margin:0;padding-left:22px;color:var(--ink-soft);font-size:.94rem}
+  .pub-list li{padding:7px 0}
+  .pub-list b{color:var(--ink)}
+  .pub-list a{font-weight:600;font-size:.85rem;margin-left:4px}
+
+  footer{padding:48px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .contact a{display:block}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .motif{display:none}
+    .grid{grid-template-columns:1fr 1fr}
+    .theme{grid-template-columns:1fr;gap:18px}
+    .methods{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 24px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .menu-btn{display:block}
+    .grid,.methods{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Lesedi Masisi<span>.</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#areas">Research Areas</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#collaboration">Collaboration</a></li>
+        <li><a href="#students">Students</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Prof. Lesedi Masisi</h1>
+      <div class="role">Associate Professor, School of Electrical and Information Engineering, University of the Witwatersrand, Johannesburg<br>Leader, Mobility Electrification Research in Africa (MERA) Group</div>
+      <p class="lead">My research advances the electric machines, power electronic drives and energy systems that underpin the electrification of transport and industry, with a particular focus on solutions that are affordable, robust and suited to African conditions.</p>
+      <div class="badges">
+        <span class="badge">Pr. Eng. (ECSA)</span>
+        <span class="badge">IEEE Senior Member</span>
+        <span class="badge">NRF Y1-Rated Researcher</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#areas">Explore research areas</a>
+        <a class="btn btn-ghost" href="#students">Prospective students</a>
+      </div>
+    </div>
+    <!-- Decorative stator/rotor motif -->
+    <svg class="motif" viewBox="0 0 300 300" aria-hidden="true">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1d6f78" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#0f2a44" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="150" cy="150" r="148" fill="url(#g)"/>
+      <circle cx="150" cy="150" r="130" fill="none" stroke="#5f7a96" stroke-width="2"/>
+      <circle cx="150" cy="150" r="96" fill="none" stroke="#5f7a96" stroke-width="2"/>
+      <g id="slots" stroke="#8aa2ba" stroke-width="2"></g>
+      <circle cx="150" cy="150" r="88" fill="#163a5c" stroke="#b5652b" stroke-width="2"/>
+      <g id="poles"></g>
+      <circle cx="150" cy="150" r="16" fill="#0f2a44" stroke="#8aa2ba" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>Research profile</h2>
+    <div class="cols" style="margin-top:20px">
+      <div>
+        <p class="intro">I lead the Mobility Electrification Research in Africa (MERA) Group at Wits, where my students and I work across the full electrification chain: from the electromagnetic design of new machine topologies, through the converters and control algorithms that drive them, to the vehicles, batteries and grid infrastructure they serve.</p>
+        <p class="intro">I completed my PhD at Concordia University, Montréal, under Prof. Pragasen Pillay, on novel drives for synchronous reluctance and permanent magnet synchronous machines. Before joining Wits, I spent eight years at the Council for Scientific and Industrial Research (CSIR), an experience that continues to shape the applied, industry-facing character of my work.</p>
+      </div>
+      <ul class="list">
+        <li><strong>Position</strong><span>Associate Professor, School of Electrical and Information Engineering, Wits</span></li>
+        <li><strong>Research group</strong><span>Mobility Electrification Research in Africa (MERA)</span></li>
+        <li><strong>Doctorate</strong><span>PhD, Concordia University (supervisor: Prof. P. Pillay)</span></li>
+        <li><strong>Prior appointment</strong><span>Eight years at the CSIR</span></li>
+        <li><strong>Professional standing</strong><span>Pr. Eng. (ECSA); IEEE Senior Member; NRF Y1 rating</span></li>
+        <li><strong>Service</strong><span>Board, National Nuclear Regulator (NNR); SAIEE Council; Wits Senate committee</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH AREAS OVERVIEW -->
+<section id="areas">
+  <div class="wrap">
+    <div class="eyebrow">Research Areas</div>
+    <h2>Five connected research themes</h2>
+    <p class="intro">The work is organised into five themes. Each addresses a distinct technical question, but they share common tools and a common objective: practical, high-performance electrification.</p>
+
+    <div class="grid">
+      <div class="card"><div class="num">01</div><h3>Electric Machine Design</h3><p>Variable-flux, reluctance, wound-field and solid-rotor machines, including novel hybrid topologies and the electromagnetic physics behind them.</p><a class="more" href="#t1">Read more &rarr;</a></div>
+      <div class="card"><div class="num">02</div><h3>Power Electronic Drives and Control</h3><p>Multilevel inverters and geometric algebra model predictive control for low-ripple, high-efficiency machine drives.</p><a class="more" href="#t2">Read more &rarr;</a></div>
+      <div class="card"><div class="num">03</div><h3>Transportation Electrification</h3><p>Electric and hybrid vehicles, heavy-duty electric trucks, battery health estimation and charging solutions for African conditions.</p><a class="more" href="#t3">Read more &rarr;</a></div>
+      <div class="card"><div class="num">04</div><h3>Power Systems and Grid Integration</h3><p>Battery storage for voltage regulation, data centre demand on the South African grid, and intelligent fault analysis for transmission networks.</p><a class="more" href="#t4">Read more &rarr;</a></div>
+      <div class="card"><div class="num">05</div><h3>Data-Driven and AI Methods</h3><p>Machine learning and large industrial datasets applied to motor efficiency, thermal performance, fault analysis and rapid machine prototyping.</p><a class="more" href="#t5">Read more &rarr;</a></div>
+      <div class="card" style="background:var(--copper-soft);border-color:#ead3bf"><div class="num">&rarr;</div><h3>Methods and Tools</h3><p>Finite element analysis, analytical modelling, simulation and laboratory validation underpin every theme.</p><a class="more" href="#methods">See methods &rarr;</a></div>
+    </div>
+
+    <!-- THEME 1 -->
+    <div class="theme" id="t1" style="margin-top:56px">
+      <div class="theme-head">
+        <div class="num">01</div>
+        <h3>Electric Machine Design</h3>
+        <p>New machine topologies that deliver high torque density and wide speed range while reducing reliance on rare-earth magnets.</p>
+        <div class="tags"><span class="tag">VF-PMSM</span><span class="tag">AlNiCo</span><span class="tag">SynRM / PM-SynRM</span><span class="tag">WFFSM</span><span class="tag">Solid-rotor IM</span></div>
+      </div>
+      <div>
+        <div class="sub">
+          <h4>Variable-flux permanent magnet machines <span class="status s-active">Active</span></h4>
+          <p>Variable-flux machines use low-coercivity magnets, such as AlNiCo, whose magnetisation can be adjusted during operation. This allows the air-gap flux to be reduced at high speed, extending the constant-power range and lowering inverter rating. The work includes design procedures for tangentially magnetised variable-flux machines and the in-situ re-magnetisation of AlNiCo magnets, modelled with finite element frequency sweeps.</p>
+        </div>
+        <div class="sub">
+          <h4>Hybrid variable-flux topologies <span class="status s-pub">ICEM 2026</span></h4>
+          <p>An axially segmented parallel hybrid machine combines an interior V-shaped permanent magnet rotor section with a variable-flux section on a shared stator, so that peak reluctance torque and peak magnet torque can be unified. The design space is explored across axial length ratios from 20:80 to 80:20. This work is a collaboration with A. N. Charamba (Wits) and M. Ibrahim (German International University, Cairo).</p>
+        </div>
+        <div class="sub">
+          <h4>Synchronous reluctance and variable-flux reluctance machines <span class="status s-new">Emerging</span></h4>
+          <p>Synchronous reluctance and permanent-magnet-assisted reluctance machines offer magnet-free or magnet-light alternatives for traction and industry. A current direction is a variable-flux synchronous reluctance machine in which AlNiCo magnets provide adjustable assistance to the reluctance torque.</p>
+        </div>
+        <div class="sub">
+          <h4>Wound-field flux-switching machines <span class="status s-pub">Prototyped</span></h4>
+          <p>Wound-field flux-switching machines place both field and armature windings on the stator, eliminating permanent magnets and rotor windings entirely. The work covers rotor optimisation, conventional and double-stator configurations, laminated and segmented rotors, and switched field excitation, and has been validated through prototyping and laboratory testing with U. B. Akuru, F. Khan and colleagues.</p>
+        </div>
+        <div class="sub">
+          <h4>Solid-rotor machines and electromagnetic instability <span class="status s-active">Active</span></h4>
+          <p>This programme connects a classical problem in physics, rotational superradiance (the Zel'dovich mechanism, sometimes called the "black hole bomb"), with the solid-rotor induction machine. It examines the transition from electromagnetic loss to gain when the rotor surface moves faster than the travelling field, using validated finite element models and coupled multi-phase impedance-matrix analysis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 2 -->
+    <div class="theme" id="t2">
+      <div class="theme-head">
+        <div class="num">02</div>
+        <h3>Power Electronic Drives and Control</h3>
+        <p>Converter topologies and control algorithms that extract the best performance from advanced machines.</p>
+        <div class="tags"><span class="tag">NPC / ANPC</span><span class="tag">GA-MPC</span><span class="tag">Torque ripple</span><span class="tag">MATLAB/Simulink</span></div>
+      </div>
+      <div>
+        <div class="sub">
+          <h4>Geometric algebra model predictive control <span class="status s-active">Active</span></h4>
+          <p>Geometric algebra provides a compact, coordinate-free representation of multi-phase electrical quantities. Building on it, a geometric algebra model predictive control (GA-MPC) framework has been developed to reduce torque pulsation in variable-flux permanent magnet machines, where magnetisation-state changes otherwise introduce significant ripple.</p>
+        </div>
+        <div class="sub">
+          <h4>Multilevel inverter drives</h4>
+          <p>Neutral-point-clamped (NPC) and active neutral-point-clamped (ANPC) three-level inverters reduce voltage stress, switching losses and harmonic distortion. The GA-MPC framework has been extended to three-level NPC inverters, linking advanced control directly to converter topology.</p>
+        </div>
+        <div class="sub">
+          <h4>Drives for reluctance and permanent magnet machines</h4>
+          <p>A long-standing thread, beginning with doctoral work, concerns drive design for synchronous reluctance and permanent magnet synchronous machines, including modulation strategies, DC-link sizing, the effect of two- and three-level inverters on machine core loss, and control strategies that accommodate variable magnetisation.</p>
+        </div>
+        <div class="sub">
+          <h4>Grid-interactive EV chargers and converters</h4>
+          <p>Bidirectional charger topologies, including multilevel active neutral-point-clamped converters, are developed for grid-to-vehicle, vehicle-to-grid and vehicle-to-home operation with power-quality support. A laboratory V2G/G2V emulator supports experimental work, and related research addresses torque-ripple reduction during regenerative braking.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 3 -->
+    <div class="theme" id="t3">
+      <div class="theme-head">
+        <div class="num">03</div>
+        <h3>Transportation Electrification</h3>
+        <p>Applying machine, drive and energy-storage research to vehicles operating on African roads and duty cycles.</p>
+        <div class="tags"><span class="tag">EV / HEV</span><span class="tag">Heavy-duty trucks</span><span class="tag">Battery swapping</span><span class="tag">LFP SOH</span></div>
+      </div>
+      <div>
+        <div class="sub">
+          <h4>Heavy-duty electric freight <span class="status s-new">Emerging</span></h4>
+          <p>Battery mass reduces payload, which limits the case for electric heavy haulage. One study examines battery swapping for electric sugarcane trucks (56 t gross combination mass) on short, repetitive haul routes, where carrying fewer batteries and swapping them frequently can recover payload.</p>
+        </div>
+        <div class="sub">
+          <h4>Battery swapping stations</h4>
+          <p>Battery swapping stations are studied as energy hubs. This includes the techno-economic design of grid-connected hybrid PV and storage supply systems, and the optimal dispatch of stations under scheduled load-shedding.</p>
+        </div>
+        <div class="sub">
+          <h4>Electrified ports and public transport</h4>
+          <p>Energy management for electrified port cranes, using optimal trajectory planning and Pontryagin's minimum principle, and model-based energy management for electric buses extend the work beyond passenger vehicles.</p>
+        </div>
+        <div class="sub">
+          <h4>Battery state-of-health estimation <span class="status s-active">Active</span></h4>
+          <p>Lithium iron phosphate (LFP) cells dominate cost-sensitive vehicle and storage applications, but their flat voltage curve makes health estimation difficult. Postgraduate work in the group develops state-of-health estimation methods for LFP batteries, with journal publication under way.</p>
+        </div>
+        <div class="sub">
+          <h4>Vehicle electrification in practice</h4>
+          <p>The MERA laboratory provides practical support for electric vehicle operation in Africa, including technical support to the CyberLocos expedition, which visited Wits in March 2026 during its attempt to visit the most countries in an electric vehicle.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 4 -->
+    <div class="theme" id="t4">
+      <div class="theme-head">
+        <div class="num">04</div>
+        <h3>Power Systems and Grid Integration</h3>
+        <p>The network-level consequences of electrification, distributed generation and new large loads.</p>
+        <div class="tags"><span class="tag">BESS</span><span class="tag">Ancillary services</span><span class="tag">Data centres</span><span class="tag">Fault analysis</span></div>
+      </div>
+      <div>
+        <div class="sub">
+          <h4>Battery storage for voltage regulation <span class="status s-active">Active</span></h4>
+          <p>High rooftop PV penetration causes over-voltage on low-voltage feeders. This work assesses battery energy storage as a voltage-regulation ancillary service and develops a method for determining a fair tariff for that service. The method is demonstrated on the IEEE European LV Test Feeder, with a South African municipal network as context. Collaborators include M. Mudimu and J. Van Coller.</p>
+        </div>
+        <div class="sub">
+          <h4>Data centres and the South African grid <span class="status s-active">Active</span></h4>
+          <p>Rapid growth in data centre capacity places new demands on a constrained national grid. Funded by a GACP pump-priming grant and conducted with the University of Leeds (M. Campbell and D. Pandey), this project maps South African data centre operators, gathers stakeholder evidence through interviews, and convenes a one-day conference on the topic.</p>
+        </div>
+        <div class="sub">
+          <h4>Low-inertia and weak grids</h4>
+          <p>As inverter-based generation displaces synchronous machines, system inertia falls. This work includes a laboratory low-inertia microgrid platform with real-time inertia adjustment, demand-side frequency control, and grid-scale battery storage with virtual synchronous generator control for grid-code compliance in weak grids.</p>
+        </div>
+        <div class="sub">
+          <h4>Intelligent fault analysis for transmission networks</h4>
+          <p>Machine learning methods are being developed to automate the classification and analysis of faults on transmission networks, reducing the time protection engineers spend on post-event analysis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 5 -->
+    <div class="theme" id="t5">
+      <div class="theme-head">
+        <div class="num">05</div>
+        <h3>Data-Driven and AI Methods</h3>
+        <p>Industrial data and machine learning as tools for faster, better-validated engineering.</p>
+        <div class="tags"><span class="tag">Test certificates</span><span class="tag">Efficiency</span><span class="tag">Thermal</span><span class="tag">AI-assisted design</span></div>
+      </div>
+      <div>
+        <div class="sub">
+          <h4>Induction motor efficiency and thermal determination <span class="status s-active">Active</span></h4>
+          <p>A large dataset of factory test certificates for 50 Hz induction motors, from WEG and ACTOM (extending back to the GEC Alsthom era), supports new work on efficiency and thermal determination. The data enable evaluation of established test methods against direct-load measurements across a wide range of ratings and decades of manufacture.</p>
+        </div>
+        <div class="sub">
+          <h4>AI-assisted rapid machine prototyping <span class="status s-new">Emerging</span></h4>
+          <p>This work investigates how AI tools can shorten the cycle from machine concept to validated design, drawing on recent prototyping experience at Concordia and in industry.</p>
+        </div>
+        <div class="sub">
+          <h4>Wind turbine condition monitoring</h4>
+          <p>Physics-informed and data-driven feature extraction, together with domain adaptation methods, are applied to detect blade icing and monitor wind turbine condition, in collaboration with X. Jin and colleagues.</p>
+        </div>
+        <div class="sub">
+          <h4>Machine learning for protection and diagnostics</h4>
+          <p>Shared with Theme 4, this thread applies learning-based methods to protection and fault records, turning large volumes of event data into actionable diagnostics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+  <div class="wrap">
+    <div class="eyebrow">Methods and Tools</div>
+    <h2>How the work is done</h2>
+    <p class="intro">Every theme combines analytical modelling with numerical simulation and, where possible, laboratory or industrial validation.</p>
+    <div class="methods">
+      <div class="method"><h4>Electromagnetic design</h4><ul><li>Finite element analysis (FEMM)</li><li>Lua-scripted parametric studies</li><li>Analytical and impedance models</li></ul></div>
+      <div class="method"><h4>Drives and control</h4><ul><li>MATLAB/Simulink</li><li>Model predictive control</li><li>Geometric algebra formulations</li></ul></div>
+      <div class="method"><h4>Power systems</h4><ul><li>DIgSILENT PowerFactory</li><li>PSS/E</li><li>IEEE test feeders</li></ul></div>
+      <div class="method"><h4>Data and AI</h4><ul><li>Python data pipelines</li><li>Machine learning</li><li>Industrial test datasets</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATION -->
+<section id="collaboration">
+  <div class="wrap">
+    <div class="eyebrow">Collaboration</div>
+    <h2>Partners and collaborators</h2>
+    <div class="cols">
+      <ul class="list">
+        <li><strong>Academic</strong><span>Concordia University, Canada &middot; University of Leeds, United Kingdom (<a href="https://horizonsinstitute.leeds.ac.uk/collaborators/lesedi-lesedi/" target="_blank" rel="noopener">Horizons Institute collaborator profile</a>) &middot; German International University, Egypt</span></li>
+        <li><strong>Industry and utilities</strong><span>ACTOM &middot; WEG &middot; South African electricity utilities</span></li>
+      </ul>
+      <ul class="list">
+        <li><strong>Funding</strong><span>National Research Foundation (NRF) &middot; GACP pump-priming grant</span></li>
+        <li><strong>Interested in collaborating?</strong><span>I welcome joint projects with industry, utilities and academic groups. Please <a href="#contact">get in touch</a>.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS / TEACHING -->
+<section id="students">
+  <div class="wrap">
+    <div class="eyebrow">Teaching and Supervision</div>
+    <h2>Students and teaching</h2>
+    <div class="cols">
+      <div>
+        <h3 style="font-size:1.2rem;color:var(--navy)">Postgraduate supervision</h3>
+        <p class="intro">The MERA Group supervises MSc and PhD candidates across all five themes. A catalogue of around 40 MSc topics is maintained, each with a defined research design, so that new students can start with a clear question and method.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.2rem;color:var(--navy)">Teaching</h3>
+        <p class="intro"><strong>ELEN5016 Hybrid and Electric Vehicles</strong>: a postgraduate course covering electric drivetrains, traction machines, energy storage and vehicle-level design.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div>
+        <h3>Prospective MSc and PhD students</h3>
+        <p>Strong candidates in electrical machines, power electronics, energy storage or power systems are encouraged to apply.</p>
+      </div>
+      <a class="btn btn-primary" href="#contact">Enquire about a topic</a>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="eyebrow">Publications</div>
+    <h2>Selected publications</h2>
+    <p class="intro">Selected papers, grouped by research theme. More than 60 indexed works are listed in full on the profiles below.</p>
+
+    <div class="pubs">
+      <h3 class="pub-theme"><span>01</span> Electric Machine Design</h3>
+      <ol class="pub-list">
+        <li>A. N. Charamba, <b>L. Masisi</b> and M. Ibrahim, &ldquo;Axially segmented parallel hybrid VFM enabling unified peak reluctance and PM torque,&rdquo; <em>Int. Conf. Electrical Machines (ICEM)</em>, 2026. <a href="https://doi.org/10.1109/ICEM68283.2026.11757893" target="_blank" rel="noopener">DOI</a></li>
+        <li>H. C. Idoko, U. B. Akuru, O. Popoola, W. Ullah, F. Khan and <b>L. Masisi</b>, &ldquo;Parametric evaluation and electromagnetic performance comparison of conventional and double-stator wound-field flux switching machines,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2025. <a href="https://doi.org/10.1109/TIA.2025.3547286" target="_blank" rel="noopener">DOI</a></li>
+        <li>U. B. Akuru, W. Ullah, D. E. Okojie, <b>L. Masisi</b>, H. C. Idoko and F. Khan, &ldquo;Comparative performance evaluation, prototyping and experimentation of the double-stator wound-field flux switching machine,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2024. <a href="https://doi.org/10.1109/TIA.2024.3403951" target="_blank" rel="noopener">DOI</a></li>
+        <li>A. N. Charamba, <b>L. Masisi</b> and M. H. Ibrahim, &ldquo;Variable flux machines: A review,&rdquo; <em>Southern African Universities Power Eng. Conf. (SAUPEC)</em>, 2024. <a href="https://doi.org/10.1109/SAUPEC60914.2024.10445049" target="_blank" rel="noopener">DOI</a></li>
+        <li>A. Takbash, M. H. Ibrahim, <b>L. Masisi</b> and P. Pillay, &ldquo;Core loss calculation in a variable flux permanent magnet machine for electrified transportation,&rdquo; <em>IEEE Trans. Transportation Electrification</em>, 2018. <a href="https://doi.org/10.1109/TTE.2018.2867292" target="_blank" rel="noopener">DOI</a></li>
+        <li>M. H. Ibrahim, <b>L. Masisi</b> and P. Pillay, &ldquo;Design of variable-flux permanent-magnet machines using Alnico magnets,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2015. <a href="https://doi.org/10.1109/TIA.2015.2461621" target="_blank" rel="noopener">DOI</a></li>
+        <li>M. H. Ibrahim, <b>L. Masisi</b> and P. Pillay, &ldquo;Design of variable flux permanent-magnet machine for reduced inverter rating,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2015. <a href="https://doi.org/10.1109/TIA.2015.2423661" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+
+      <h3 class="pub-theme"><span>02</span> Power Electronic Drives and Control</h3>
+      <ol class="pub-list">
+        <li>L. Gnudi and <b>L. Masisi</b>, &ldquo;Torque pulsation reduction during magnetisation state transitions of variable flux machines,&rdquo; <em>Int. Conf. Electrical Machines (ICEM)</em>, 2026. <a href="https://doi.org/10.1109/ICEM68283.2026.11757114" target="_blank" rel="noopener">DOI</a></li>
+        <li>J. Lara, C. Hern&aacute;ndez, M. A. Arjona, <b>L. Masisi</b> and A. Chandra, &ldquo;Performance evaluation of an active neutral-point-clamped multilevel converter for active filtering in G2V-V2G and V2H applications,&rdquo; <em>IEEE Access</em>, 2022. <a href="https://doi.org/10.1109/ACCESS.2022.3167694" target="_blank" rel="noopener">DOI</a></li>
+        <li><b>L. Masisi</b>, M. H. Ibrahim, J. Wanjiku, A. M. Aljehaimi and P. Pillay, &ldquo;The effect of two- and three-level inverters on the core loss of a synchronous reluctance machine (SynRM),&rdquo; <em>IEEE Trans. Industry Applications</em>, 2016. <a href="https://doi.org/10.1109/TIA.2016.2569400" target="_blank" rel="noopener">DOI</a></li>
+        <li><b>L. Masisi</b>, P. Pillay and S. S. Williamson, &ldquo;A three-level neutral-point-clamped inverter synchronous reluctance machine drive,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2015. <a href="https://doi.org/10.1109/TIA.2015.2452895" target="_blank" rel="noopener">DOI</a></li>
+        <li><b>L. Masisi</b>, P. Pillay and S. S. Williamson, &ldquo;A modulation strategy for a three level inverter synchronous reluctance motor (SynRM) drive,&rdquo; <em>IEEE Trans. Industry Applications</em>, 2015. <a href="https://doi.org/10.1109/TIA.2015.2497307" target="_blank" rel="noopener">DOI</a></li>
+        <li><b>L. Masisi</b>, M. H. Ibrahim and P. Pillay, &ldquo;Control strategy of a variable flux machine using AlNiCo permanent magnets,&rdquo; <em>IEEE Energy Conversion Congress and Exposition (ECCE)</em>, 2015. <a href="https://doi.org/10.1109/ECCE.2015.7310398" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+
+      <h3 class="pub-theme"><span>03</span> Transportation Electrification</h3>
+      <ol class="pub-list">
+        <li>R. Takalani and <b>L. Masisi</b>, &ldquo;Energy consumption optimization strategy for port cranes based on Pontryagin&rsquo;s minimum principle and filtering strategies,&rdquo; <em>IEEE Access</em>, 2025. <a href="https://doi.org/10.1109/ACCESS.2025.3559006" target="_blank" rel="noopener">DOI</a></li>
+        <li>L. T.-E. Nyamayoka, <b>L. Masisi</b>, D. G. Dorrell and S. Wang, &ldquo;Techno-economic feasibility and optimal design approach of grid-connected hybrid power generation systems for electric vehicle battery swapping station,&rdquo; <em>Energies</em>, 2025. <a href="https://doi.org/10.3390/en18051208" target="_blank" rel="noopener">DOI</a></li>
+        <li>L. T.-E. Nyamayoka, <b>L. Masisi</b> and D. G. Dorrell, &ldquo;Optimal power dispatch of solar PV-battery storage system for electric vehicle battery swapping stations under grid scheduled load-shedding,&rdquo; <em>SAUPEC</em>, 2025. <a href="https://doi.org/10.1109/SAUPEC65723.2025.10944320" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+
+      <h3 class="pub-theme"><span>04</span> Power Systems and Grid Integration</h3>
+      <ol class="pub-list">
+        <li>O. Bosaletsi, W. A. Cronje and <b>L. Masisi</b>, &ldquo;Design and implementation of a low-inertia microgrid platform with real-time inertia adjustment for frequency stability analysis,&rdquo; <em>SAUPEC</em>, 2025. <a href="https://doi.org/10.1109/SAUPEC65723.2025.10944371" target="_blank" rel="noopener">DOI</a></li>
+        <li>M. F. Mudimu, J. Van Coller and <b>L. Masisi</b>, &ldquo;Location-based sizing of battery energy storage for voltage regulation in MV/LV distribution networks,&rdquo; <em>IEEE PES/IAS PowerAfrica</em>, 2024. <a href="https://doi.org/10.1109/PowerAfrica61624.2024.10759377" target="_blank" rel="noopener">DOI</a></li>
+        <li>K. Senyane, J. Van Coller and <b>L. Masisi</b>, &ldquo;Performance evaluation of grid-scale battery energy storage system employing virtual synchronous generator control for grid code compliance in weak grids,&rdquo; <em>SAUPEC</em>, 2024. <a href="https://doi.org/10.1109/SAUPEC60914.2024.10445060" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+
+      <h3 class="pub-theme"><span>05</span> Data-Driven and AI Methods</h3>
+      <ol class="pub-list">
+        <li>X. Jin, J. Liu, Z. Zhao, <b>L. Masisi</b> and Z. Liu, &ldquo;Condition monitoring of wind turbines based on source domain adaptation,&rdquo; <em>IEEE Int. Conf. Industrial Informatics (INDIN)</em>, 2025. <a href="https://doi.org/10.1109/INDIN64977.2025.11279619" target="_blank" rel="noopener">DOI</a></li>
+        <li>X. Jin, X. Zhang, X. Cheng, G. Jiang, <b>L. Masisi</b> and W. M. Huang, &ldquo;A physics-based and data-driven feature extraction model for blades icing detection of wind turbines,&rdquo; <em>IEEE Sensors Journal</em>, 2023. <a href="https://doi.org/10.1109/JSEN.2023.3234151" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+    </div>
+    <div class="hero-cta" style="margin-top:24px">
+      <a class="btn" style="border:1px solid var(--line)" href="https://scholar.google.com/citations?user=VCW4FnIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" style="border:1px solid var(--line)" href="https://www.scopus.com/authid/detail.uri?authorId=26221846300" target="_blank" rel="noopener">Scopus</a>
+      <a class="btn" style="border:1px solid var(--line)" href="https://orcid.org/0000-0003-0697-9240" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h3 style="color:var(--navy);font-size:1.2rem">Contact</h3>
+      <div>School of Electrical and Information Engineering<br>University of the Witwatersrand<br>Private Bag 3, Wits 2050, Johannesburg, South Africa</div>
+    </div>
+    <div class="contact">
+      <a href="https://orcid.org/0000-0003-0697-9240" target="_blank" rel="noopener">ORCID: 0000-0003-0697-9240</a>
+      <a href="https://scholar.google.com/citations?user=VCW4FnIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/masisi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.wits.ac.za/eie/" target="_blank" rel="noopener">School of Electrical and Information Engineering</a>
+    </div>
+    <div style="width:100%;border-top:1px solid var(--line);padding-top:16px;margin-top:8px">&copy; <span id="yr"></span> Lesedi Masisi. Last updated December 2026.</div>
+  </div>
+</footer>
+
+<script>
+  // Decorative stator slots and rotor poles
+  (function(){
+    var ns="http://www.w3.org/2000/svg", s=document.getElementById('slots'), p=document.getElementById('poles');
+    for(var i=0;i<36;i++){
+      var a=i*Math.PI*2/36, l=document.createElementNS(ns,'line');
+      l.setAttribute('x1',150+98*Math.cos(a)); l.setAttribute('y1',150+98*Math.sin(a));
+      l.setAttribute('x2',150+124*Math.cos(a)); l.setAttribute('y2',150+124*Math.sin(a));
+      s.appendChild(l);
+    }
+    for(var j=0;j<4;j++){
+      var b=j*Math.PI/2+Math.PI/4, r=document.createElementNS(ns,'rect');
+      r.setAttribute('x',-22); r.setAttribute('y',-6); r.setAttribute('width',44); r.setAttribute('height',12);
+      r.setAttribute('fill', j%2 ? '#1d6f78' : '#b5652b');
+      r.setAttribute('transform','translate('+(150+56*Math.cos(b))+','+(150+56*Math.sin(b))+') rotate('+(b*180/Math.PI+90)+')');
+      p.appendChild(r);
+    }
+    document.getElementById('yr').textContent=new Date().getFullYear();
+    document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+  })();
+</script>
+</body>
+</html>
