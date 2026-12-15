@@ -178,7 +178,12 @@
   .js-tabs footer.panel.active{padding:76px 0}
   @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   nav a.current{color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:4px}
-  .copyright{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
+  .site-footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:#6b7280;font-size:.95rem}
+  .site-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 28px}
+  .site-footer a{color:#6b7280}
+  .site-footer a:hover{color:var(--copper);text-decoration:none}
+  .site-footer .li{display:inline-flex}
+  @media (max-width:720px){.site-footer .wrap{justify-content:center;text-align:center}}
 
   footer{padding:48px 0;color:var(--muted);font-size:.9rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
@@ -658,7 +663,13 @@
     </div>
   </div>
 </footer>
-<div class="copyright"><div class="wrap">&copy; <span id="yr"></span> Lesedi Masisi. Last updated December 2026.</div></div>
+<div class="site-footer"><div class="wrap">
+  <span>&copy; Lesedi Masisi <span id="yr"></span></span>
+  <a class="li" href="https://www.linkedin.com/in/masisi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="3" fill="currentColor"/><path fill="#fff" d="M6.94 9.5H4.5V19h2.44V9.5zM5.72 5.5a1.42 1.42 0 1 0 0 2.84 1.42 1.42 0 0 0 0-2.84zM19.5 13.6c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.13.81-2.5 1.38V9.5h-2.44c.03.69 0 9.5 0 9.5h2.44v-5.3c0-.28.02-.57.1-.77.23-.57.75-1.15 1.62-1.15 1.14 0 1.6.87 1.6 2.15V19h2.44v-5.4z"/></svg></a>
+  <a href="mailto:Lesedi.Masisi@wits.ac.za">Email</a>
+  <a href="https://www.wits.ac.za/eie/" target="_blank" rel="noopener">School of Electrical and Information Engineering</a>
+  <a href="https://www.wits.ac.za/" target="_blank" rel="noopener">University of the Witwatersrand</a>
+</div></div>
 
 <script>
   (function(){
