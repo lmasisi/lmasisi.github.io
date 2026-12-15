@@ -171,6 +171,31 @@
   @media (max-width:900px){.em-grid{grid-template-columns:1fr}.em-cards{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.em-cards{grid-template-columns:1fr}}
 
+  .em-layout{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+  .em-sidenav{position:sticky;top:84px;display:flex;flex-direction:column;border-left:2px solid var(--line)}
+  .em-sn{background:none;border:none;text-align:left;padding:8px 14px;margin-left:-2px;border-left:2px solid transparent;font:500 .9rem Inter,sans-serif;color:var(--ink-soft);cursor:pointer}
+  .em-sn:hover{color:var(--copper)}
+  .em-sn.on{color:var(--navy);font-weight:600;border-left-color:var(--copper);background:var(--copper-soft)}
+  .em-sub{display:none;animation:fadein .3s ease}
+  .em-sub.on{display:block}
+  .em-h{font-size:1.55rem;margin-bottom:.6em}
+  .em-body{min-width:0}
+  .em-body p{color:var(--ink-soft)}
+  .dtag{display:inline-block;font:600 .68rem Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--teal);color:#fff;padding:2px 7px;border-radius:4px;vertical-align:middle;margin-left:6px}
+  .ex{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:14px 18px;margin-bottom:14px}
+  .ex h4{color:var(--navy);margin-bottom:.3em}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:20px;box-shadow:0 4px 18px rgba(15,42,68,.06)}
+  .demo canvas{display:block;width:100%}
+  .demo-ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+  .dbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 11px;font:500 .84rem Inter,sans-serif;cursor:pointer}
+  .dbtn:hover{border-color:var(--copper)}
+  .dbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .dsep{width:1px;height:24px;background:var(--line)}
+  .dsl{font-size:.86rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .dsl input[type=range]{width:130px;accent-color:var(--copper)}
+  .dsl span{min-width:34px;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
+  .demo-out{margin-top:10px;font-size:.88rem;color:var(--ink-soft);background:var(--bg);border-radius:6px;padding:9px 12px}
+  @media (max-width:900px){.em-layout{grid-template-columns:1fr}.em-sidenav{position:static;flex-direction:row;flex-wrap:wrap;border-left:none;gap:4px}.em-sn{border:1px solid var(--line);border-radius:6px;margin:0}.em-sn.on{border-color:var(--copper)}}
   /* Tabbed navigation */
   .js-tabs .panel{display:none}
   .js-tabs .panel.active{display:block;animation:fadein .35s ease}
@@ -438,113 +463,209 @@
 <section id="machines" class="panel">
   <div class="wrap">
     <div class="eyebrow">Electrical Machines</div>
-    <h2>Electrical machines: notes and overview</h2>
-    <p class="intro">These notes summarise the principles of electrical machines, from basic electromechanics to the advanced machine types studied in the AMPS Lab. They are intended as a concise reference for students and collaborators.</p>
-
-    <div class="em-tabs" role="tablist">
-      <button class="em-tab active" data-em="em-intro" role="tab">Introduction</button>
-      <button class="em-tab" data-em="em-fund" role="tab">Fundamentals</button>
-      <button class="em-tab" data-em="em-sync" role="tab">Synchronous Machines</button>
-      <button class="em-tab" data-em="em-ind" role="tab">Induction Machines</button>
-      <button class="em-tab" data-em="em-other" role="tab">Other Machines</button>
-    </div>
-
-    <!-- Introduction -->
-    <div class="em-pane active" id="em-intro">
-      <div class="em-grid">
-        <div>
-          <h3>What an electrical machine does</h3>
-          <p>An electrical machine converts energy between electrical and mechanical form through a magnetic field. The same machine can act as a <strong>motor</strong>, producing torque that drives a load, or as a <strong>generator</strong>, absorbing mechanical torque and delivering electrical power. Motors drive most of the world's pumps, fans, compressors, conveyors and vehicles, so their efficiency has a direct effect on national energy demand.</p>
-          <h3>How the notes are organised</h3>
-          <ul class="em-list">
-            <li><strong>Fundamentals</strong>: rotational mechanics, power, rotating magnetic fields, torque production and losses.</li>
-            <li><strong>Synchronous machines</strong>: wound-field machines, excitation control, power-angle behaviour.</li>
-            <li><strong>Induction machines</strong>: slip, the per-phase equivalent circuit, torque&ndash;speed behaviour and variable-speed operation.</li>
-            <li><strong>Other machines</strong>: reluctance, permanent magnet, variable-flux, flux-switching and solid-rotor machines, which are the focus of current research.</li>
-          </ul>
-        </div>
-        <div class="em-side">
-          <h4>Main machine families</h4>
-          <table class="em-table">
-            <tr><th>Family</th><th>Rotor</th><th>Speed</th></tr>
-            <tr><td>DC</td><td>Wound armature, commutator</td><td>Variable</td></tr>
-            <tr><td>Synchronous</td><td>Field winding or magnets</td><td>Locked to supply</td></tr>
-            <tr><td>Induction</td><td>Cage or wound</td><td>Slightly below synchronous</td></tr>
-            <tr><td>Reluctance</td><td>Salient iron, no winding</td><td>Synchronous (SynRM)</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Fundamentals -->
-    <div class="em-pane" id="em-fund">
-      <div class="em-cards">
-        <div class="em-card"><h4>Torque balance</h4><p>The shaft obeys the rotational form of Newton's second law. In steady state the electromagnetic torque equals the load torque.</p><p class="eq">\[ J\frac{d\omega_m}{dt} = T_e - T_L - B\omega_m \]</p><p>A motor's torque acts in the direction of rotation; a generator's torque opposes it.</p></div>
-        <div class="em-card"><h4>Mechanical power and speed</h4><p>Power is the product of torque and angular speed. Speed in revolutions per minute converts to radians per second as shown.</p><p class="eq">\[ P_m = T\,\omega_m, \qquad \omega_m = \frac{2\pi n}{60} \]</p></div>
-        <div class="em-card"><h4>Rotating magnetic field</h4><p>Three windings displaced by 120&deg; and fed with balanced three-phase currents produce a field of constant magnitude that rotates at synchronous speed.</p><p class="eq">\[ n_s = \frac{120 f}{p} \]</p><p>where \(f\) is the supply frequency and \(p\) the number of poles.</p></div>
-        <div class="em-card"><h4>Torque production</h4><p>Torque arises from the interaction of stator and rotor fields (alignment torque) and from rotor saliency (reluctance torque). In the rotor reference frame of a synchronous machine:</p><p class="eq">\[ T_e = \tfrac{3}{2}\tfrac{p}{2}\left[\lambda_m i_q + (L_d - L_q)\, i_d i_q\right] \]</p></div>
-        <div class="em-card"><h4>Losses and efficiency</h4><p>Losses comprise winding (copper) loss, core loss from hysteresis and eddy currents, friction and windage, and stray load loss.</p><p class="eq">\[ \eta = \frac{P_{out}}{P_{out} + P_{loss}} \]</p></div>
-        <div class="em-card"><h4>DC and AC machines</h4><p>A DC machine uses a commutator to keep armature current aligned with the field. AC machines replace the commutator with a rotating field produced by distributed windings, which is why power electronics now dominate machine control.</p></div>
-      </div>
-    </div>
-
-    <!-- Synchronous -->
-    <div class="em-pane" id="em-sync">
-      <div class="em-grid">
-        <div>
-          <h3>Operating principle</h3>
-          <p>The rotor carries a DC field winding, or permanent magnets, and locks onto the rotating stator field. The rotor therefore turns at exactly synchronous speed, whatever the load, until it is pulled out of step.</p>
-          <h3>Per-phase model</h3>
-          <p>Neglecting armature resistance, the machine is represented by an internal EMF \(E_f\) behind the synchronous reactance \(X_s\):</p>
-          <p class="eq">\[ \vec V = \vec E_f - jX_s \vec I \quad\text{(generator)} \]</p>
-          <h3>Power&ndash;angle relationship</h3>
-          <p>Real power depends on the load angle \(\delta\) between \(E_f\) and \(V\). Maximum power, and hence the stability limit, occurs at \(\delta = 90^\circ\) for a round-rotor machine.</p>
-          <p class="eq">\[ P = \frac{3 V E_f}{X_s}\sin\delta \]</p>
-        </div>
-        <div class="em-side">
-          <h4>Excitation and power factor</h4>
-          <p>Field current controls reactive power. An over-excited machine supplies reactive power (leading power factor as a motor); an under-excited machine absorbs it. This relationship is shown by the machine's V-curves.</p>
-          <h4>Applications</h4>
-          <ul class="em-list"><li>Utility generators in coal, nuclear and hydro stations</li><li>Large constant-speed drives and power-factor correction</li><li>Permanent magnet variants for traction and wind generation</li></ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Induction -->
-    <div class="em-pane" id="em-ind">
-      <div class="em-grid">
-        <div>
-          <h3>Operating principle</h3>
-          <p>The rotating stator field induces currents in a short-circuited rotor cage. Torque is produced only when the rotor turns slower than the field, so the machine runs with a small <strong>slip</strong>:</p>
-          <p class="eq">\[ s = \frac{n_s - n}{n_s} \]</p>
-          <h3>Per-phase equivalent circuit</h3>
-          <p>The stator resistance and leakage reactance \(R_1, X_1\), the magnetising reactance \(X_m\), and the referred rotor branch \(X_2'\) and \(R_2'/s\) describe balanced steady-state operation. Power divides in the rotor as follows:</p>
-          <p class="eq">\[ P_{ag} = 3 I_2'^2 \frac{R_2'}{s}, \quad P_{cu2} = s P_{ag}, \quad P_{mech} = (1-s) P_{ag}, \quad T_e = \frac{P_{ag}}{\omega_s} \]</p>
-        </div>
-        <div class="em-side">
-          <h4>Torque&ndash;speed behaviour</h4>
-          <p>Torque rises almost linearly with slip near synchronous speed, reaches a breakdown maximum, and falls towards standstill. Rotor resistance sets where the maximum occurs.</p>
-          <h4>Variable-speed operation</h4>
-          <p>Holding the ratio \(V/f\) constant keeps the air-gap flux constant, so an inverter can vary speed while retaining full torque capability.</p>
-          <h4>Efficiency testing</h4>
-          <p>Efficiency is determined by direct load tests or loss segregation, as set out in IEC 60034-2-1. The AMPS Lab's work on industrial test certificates builds on these methods.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Other -->
-    <div class="em-pane" id="em-other">
-      <p class="intro" style="margin-bottom:22px">Beyond the classical families, several machine types offer higher efficiency, greater torque density or reduced reliance on rare-earth magnets. These are the main subjects of research in the AMPS Lab.</p>
-      <div class="em-cards">
-        <div class="em-card"><h4>Synchronous reluctance (SynRM)</h4><p>A rotor of laminated iron with flux barriers produces torque purely from the difference between \(L_d\) and \(L_q\). It has no rotor copper loss and no magnets, and it needs an inverter drive.</p></div>
-        <div class="em-card"><h4>Permanent magnet synchronous (PMSM)</h4><p>Magnets on or inside the rotor give high torque density and efficiency. Interior-magnet designs add reluctance torque and are standard in hybrid and electric vehicles.</p></div>
-        <div class="em-card"><h4>Variable-flux PM machines</h4><p>Low-coercivity AlNiCo magnets are re-magnetised in service by current pulses, so the magnet flux can be reduced at high speed. This widens the constant-power range and lowers inverter rating.</p></div>
-        <div class="em-card"><h4>Wound-field flux-switching (WFFSM)</h4><p>Both field and armature windings sit on the stator, with a simple salient iron rotor. The machine is robust, magnet-free and has adjustable excitation.</p></div>
-        <div class="em-card"><h4>Solid-rotor induction machines</h4><p>A rotor of solid steel withstands very high speeds and harsh conditions. Its eddy-current behaviour links to wider electromagnetic phenomena studied in the lab.</p></div>
-        <div class="em-card"><h4>Switched reluctance (SRM)</h4><p>Concentrated stator coils are switched in sequence to pull a salient rotor into alignment. The machine is simple and fault-tolerant, but its torque ripple and acoustic noise need careful control.</p></div>
-      </div>
-      <p style="margin-top:22px"><a href="#t1">See the Electric Machine Design research theme &rarr;</a></p>
-    </div>
+    <h2>Electrical machines: notes and simulations</h2>
+    <p class="intro">Concise notes on the principles of electrical machines, from basic electromechanics to the advanced machine types studied in the AMPS Lab, with interactive simulations that run in the browser.</p>
+    <div class="em-tabs" role="tablist"><button class="em-tab active" data-em="em-intro" role="tab">Introduction</button><button class="em-tab" data-em="em-fund" role="tab">Fundamentals</button><button class="em-tab" data-em="em-sync" role="tab">Synchronous Machines</button><button class="em-tab" data-em="em-ind" role="tab">Induction Machines</button><button class="em-tab" data-em="em-other" role="tab">Other Machines</button></div>
+    <div class="em-pane active" id="em-intro"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="i-what">What machines do</button><button class="em-sn" data-sub="i-guide">How to use these notes</button></nav><div class="em-body"><div class="em-sub on" id="i-what"><h2 class="em-h">What machines do</h2>
+<h3>Energy conversion</h3>
+<p>An electrical machine converts energy between electrical and mechanical form through a magnetic field. The same machine acts as a <strong>motor</strong> when its torque drives the load, and as a <strong>generator</strong> when it absorbs mechanical torque and delivers electrical power. Motors drive most pumps, fans, compressors, conveyors and vehicles, so their efficiency has a direct effect on national energy demand.</p>
+<h3>Main machine families</h3>
+<table class="em-table">
+<tr><th>Family</th><th>Stator</th><th>Rotor</th><th>Speed</th></tr>
+<tr><td>DC</td><td>Field poles</td><td>Wound armature with commutator</td><td>Variable with voltage and field</td></tr>
+<tr><td>Synchronous</td><td>Three-phase winding</td><td>Field winding or permanent magnets</td><td>Locked to supply frequency</td></tr>
+<tr><td>Induction</td><td>Three-phase winding</td><td>Cage or wound rotor</td><td>Slightly below synchronous</td></tr>
+<tr><td>Reluctance</td><td>Three-phase or switched coils</td><td>Salient laminated iron</td><td>Synchronous or switched</td></tr>
+</table></div><div class="em-sub" id="i-guide"><h2 class="em-h">How to use these notes</h2>
+<h3>Structure</h3>
+<ul class="em-list">
+<li><strong>Fundamentals</strong>: electromagnetics, basic and DC machines, generation of AC, rotating fields, torque and losses.</li>
+<li><strong>Synchronous machines</strong>: construction, tests, power and torque, parallel operation, power limits and motors.</li>
+<li><strong>Induction machines</strong>: principles, equivalent circuit, torque&ndash;speed behaviour, testing, starting, speed control and generators.</li>
+<li><strong>Other machines</strong>: single-phase, reluctance, permanent magnet, variable-flux, flux-switching, solid-rotor and switched reluctance machines.</li>
+</ul>
+<h3>Interactive demonstrations</h3>
+<p>Pages marked <span class="dtag">Demo</span> contain simulations that run in the browser. Use the buttons and sliders to change the operating conditions and observe the response.</p>
+<p>Conventions: per-phase quantities are RMS unless stated; \(p\) is the number of poles; \(\omega_s\) is synchronous speed in rad/s and \(n_s\) in rpm.</p></div></div></div></div><div class="em-pane" id="em-fund"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="f-basics">Basics</button><button class="em-sn" data-sub="f-em">EM fields review</button><button class="em-sn" data-sub="f-basic">Basic machines</button><button class="em-sn" data-sub="f-dc">DC machines <span class="dtag">Demo</span></button><button class="em-sn" data-sub="f-acr">AC circuits review</button><button class="em-sn" data-sub="f-gen">Generating AC <span class="dtag">Demo</span></button><button class="em-sn" data-sub="f-rot">Rotating fields <span class="dtag">Demo</span></button><button class="em-sn" data-sub="f-trq">Torque</button><button class="em-sn" data-sub="f-loss">Losses</button><button class="em-sn" data-sub="f-ex">Examples</button></nav><div class="em-body"><div class="em-sub on" id="f-basics"><h2 class="em-h">Basics</h2>
+<h3>Motors and generators</h3>
+<p>The shaft obeys the rotational form of Newton's second law. In steady state the electromagnetic torque balances the load torque.</p>
+<p class="eq">\[ J\frac{d\omega_m}{dt} = T_e - T_L - B\omega_m \]</p>
+<p>A motor's torque acts in the direction of rotation; a generator's torque opposes it.</p>
+<h3>Power and speed</h3>
+<p class="eq">\[ P_m = T\,\omega_m, \qquad \omega_m = \frac{2\pi n}{60} \]</p>
+<p>For example, a motor delivering 15 kW at 1460 rpm produces \(T = 15000/(2\pi\cdot1460/60) \approx 98\) N&middot;m.</p></div><div class="em-sub" id="f-em"><h2 class="em-h">EM fields review</h2>
+<h3>Magnetic circuits</h3>
+<p>Ampère's law relates the magnetic field intensity around a closed path to the current enclosed. In a magnetic circuit the magnetomotive force (MMF) drives flux through a reluctance, much as voltage drives current through a resistance.</p>
+<p class="eq">\[ \oint \mathbf H\cdot d\mathbf l = N i, \qquad \mathcal F = N i = \Phi\,\mathcal R, \qquad \mathcal R = \frac{l}{\mu A} \]</p>
+<p>The air gap usually dominates the total reluctance, because \(\mu_r\) of electrical steel is in the thousands.</p>
+<h3>Induction and force</h3>
+<p>Faraday's law gives the voltage induced by changing flux linkage. A conductor carrying current in a field experiences a force, and a conductor moving through a field has a motional EMF.</p>
+<p class="eq">\[ e = -N\frac{d\Phi}{dt}, \qquad F = B\,i\,l, \qquad e = B\,l\,v \]</p>
+<h3>Non-linear iron</h3>
+<p>Steel saturates at roughly 1.5&ndash;2 T, and its B&ndash;H loop has hysteresis. Saturation limits machine flux, and hysteresis and eddy currents cause core loss.</p></div><div class="em-sub" id="f-basic"><h2 class="em-h">Basic machines</h2>
+<h3>The linear machine</h3>
+<p>A bar sliding on rails in a uniform field shows every essential feature of a machine. Applying a voltage drives a current, the force \(F = Bil\) accelerates the bar, and its motion induces a back EMF \(e = Blv\) that opposes the supply. The bar settles where \(e\) equals the supply voltage less the resistive drop. Pushing the bar faster than this makes \(e\) exceed the supply, and the machine becomes a generator.</p>
+<h3>A rotating loop</h3>
+<p>A single loop of radius \(r\) and length \(l\) rotating at \(\omega\) in a radial field \(B\) has two active sides, giving</p>
+<p class="eq">\[ e = 2\,B\,l\,r\,\omega, \qquad T = 2\,r\,i\,l\,B \]</p>
+<p>Multiplying the two shows \(e\,i = T\omega\): electrical power converted equals mechanical power.</p></div><div class="em-sub" id="f-dc"><h2 class="em-h">DC machines <span class="dtag">Demo</span></h2>
+<h3>Principle</h3>
+<p>A commutator reverses the current in each armature coil as it passes from one pole to the next, so the armature MMF stays fixed in space, at right angles to the field. This keeps torque production at its maximum.</p>
+<p class="eq">\[ E_a = K\phi\,\omega_m, \qquad T = K\phi\,I_a, \qquad V_t = E_a + I_a R_a \ \text{(motor)} \]</p>
+<h3>Field connections</h3>
+<ul class="em-list"><li><strong>Separately excited or shunt</strong>: constant flux, so speed falls only slightly with load.</li><li><strong>Series</strong>: flux rises with armature current, giving high starting torque and a speed that rises sharply at light load.</li><li><strong>Compound</strong>: a combination of shunt and series fields.</li></ul>
+<h3>Speed&ndash;torque characteristic</h3>
+<p>The simulation plots speed against torque. Change the armature voltage to shift the shunt curve vertically, and reduce the field to raise speed (field weakening).</p>
+<div class="demo" id="demo-dc"><div class="demo-ctrl"><label class="dsl">Armature voltage <input type="range" data-s="va" min="0.2" max="1" step="0.05" value="1"><span data-o="va"></span> pu</label><label class="dsl">Field <input type="range" data-s="kf" min="0.5" max="1.2" step="0.05" value="1"><span data-o="kf"></span> pu</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="f-acr"><h2 class="em-h">AC circuits review</h2>
+<h3>Phasors and power</h3>
+<p>Sinusoidal quantities are represented by phasors. Complex power combines real and reactive power.</p>
+<p class="eq">\[ \bar S = \bar V \bar I^{*} = P + jQ, \qquad \text{pf} = \cos\varphi = P/|S| \]</p>
+<h3>Three-phase systems</h3>
+<p>For a balanced star connection, \(V_{LL} = \sqrt3\,V_{ph}\) and \(I_L = I_{ph}\). For delta, \(V_{LL}=V_{ph}\) and \(I_L = \sqrt3 I_{ph}\). In both cases</p>
+<p class="eq">\[ P = \sqrt3\,V_{LL} I_L \cos\varphi \]</p>
+<p>Total instantaneous power in a balanced three-phase system is constant, which gives smooth torque in three-phase machines.</p></div><div class="em-sub" id="f-gen"><h2 class="em-h">Generating AC <span class="dtag">Demo</span></h2>
+<h3>Voltage from a rotating field</h3>
+<p>A rotor carrying a field rotates inside stator coils. The flux linking each coil varies sinusoidally, and so does its induced voltage. Coils of the three phases are displaced by 120&deg; electrical, so their voltages are displaced by a third of a cycle.</p>
+<h3>Distributed windings</h3>
+<p>Each phase is spread over several slots. The coil voltages are slightly out of phase, so their phasor sum is a little less than their arithmetic sum, as given by the distribution factor \(k_d\). Distribution also suppresses harmonics and gives a smoother waveform.</p>
+<p class="eq">\[ E_{rms} = 4.44\, f\, N_{ph}\, \Phi\, k_w, \qquad k_d = \frac{\sin(q\gamma/2)}{q\,\sin(\gamma/2)} \]</p>
+<p>Select the number of coils per phase to see the individual coil voltages (thin) and the phase voltage (bold).</p>
+<div class="demo" id="demo-gen"><div class="demo-ctrl"><button class="dbtn on" data-g="q" data-v="1">1 coil / phase</button><button class="dbtn" data-g="q" data-v="2">2 coils / phase</button><button class="dbtn" data-g="q" data-v="3">3 coils / phase</button><button class="dbtn" data-act="pause">Pause</button><button class="dbtn" data-act="step">Step</button></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="f-rot"><h2 class="em-h">Rotating fields <span class="dtag">Demo</span></h2>
+<h3>From pulsating to rotating</h3>
+<p>One phase winding carrying AC produces an MMF that is fixed in space but pulsates in time. Three windings displaced by 120&deg; and carrying balanced currents add to an MMF of constant amplitude that rotates at synchronous speed.</p>
+<p class="eq">\[ \mathcal F(\theta,t) = \tfrac32 F_{max}\cos(\theta - \omega t), \qquad n_s = \frac{120 f}{p} \]</p>
+<h3>Space harmonics</h3>
+<p>Real windings produce a stepped MMF. In a balanced three-phase winding the triplen harmonics cancel, the 5th rotates backwards at a fifth of synchronous speed, and the 7th rotates forwards at a seventh.</p>
+<p>Select a single phase or all three, and choose which space harmonics to include.</p>
+<div class="demo" id="demo-rot"><div class="demo-ctrl"><button class="dbtn" data-g="ph" data-v="a">Phase A</button><button class="dbtn" data-g="ph" data-v="b">Phase B</button><button class="dbtn" data-g="ph" data-v="c">Phase C</button><button class="dbtn on" data-g="ph" data-v="abc">A + B + C</button><span class="dsep"></span><button class="dbtn on" data-g="h" data-v="1">Fundamental</button><button class="dbtn" data-g="h" data-v="157">1, 5, 7</button><button class="dbtn" data-g="h" data-v="15711">1, 5, 7, 11, 13</button><button class="dbtn" data-act="pause">Pause</button><button class="dbtn" data-act="step">Step</button></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="f-trq"><h2 class="em-h">Torque</h2>
+<h3>Torque from interacting fields</h3>
+<p>Torque is proportional to the product of the rotor field, the net air-gap field and the sine of the angle between them.</p>
+<p class="eq">\[ T = k\,B_R\,B_{net}\sin\delta \]</p>
+<h3>Reluctance torque</h3>
+<p>A rotor with different reluctance along its direct and quadrature axes tends to align with the field even without excitation. This reluctance torque is the basis of synchronous reluctance and switched reluctance machines, and it adds to magnet torque in interior PM machines.</p>
+<h3>Sizing</h3>
+<p>The average air-gap shear stress \(\sigma\) acting on the rotor surface gives a useful sizing rule:</p>
+<p class="eq">\[ T = 2\,\sigma\, V_r, \qquad V_r = \pi r^2 l \]</p>
+<p>Typical values of \(\sigma\) range from a few kPa in small air-cooled machines to tens of kPa in liquid-cooled traction motors.</p></div><div class="em-sub" id="f-loss"><h2 class="em-h">Losses</h2>
+<h3>Loss components</h3>
+<ul class="em-list">
+<li><strong>Copper loss</strong>: \(I^2R\) in stator and rotor windings, which rises with load.</li>
+<li><strong>Core loss</strong>: hysteresis \(P_h \approx k_h f B^n\) and eddy-current \(P_e \approx k_e f^2 B^2\), roughly constant at fixed voltage and frequency.</li>
+<li><strong>Mechanical loss</strong>: friction and windage, which depend on speed.</li>
+<li><strong>Stray load loss</strong>: harmonic and leakage-flux effects, which grow with load.</li>
+</ul>
+<p class="eq">\[ \eta = \frac{P_{out}}{P_{out}+P_{loss}} \]</p>
+<h3>Efficiency classes</h3>
+<p>IEC 60034-30-1 defines efficiency classes IE1 to IE4 for line-operated motors, and efficiency is measured by the methods of IEC 60034-2-1. Maximum efficiency usually occurs near the load at which variable losses equal fixed losses.</p></div><div class="em-sub" id="f-ex"><h2 class="em-h">Examples</h2>
+<div class="ex"><h4>Example 1: synchronous speed</h4><p>A 4-pole machine on a 50 Hz supply has \(n_s = 120\times50/4 = 1500\) rpm. On a 60 Hz supply it would run at 1800 rpm.</p></div>
+<div class="ex"><h4>Example 2: shaft torque</h4><p>A motor delivers 15 kW at 1460 rpm. \(\omega_m = 2\pi\times1460/60 = 152.9\) rad/s, so \(T = 15000/152.9 = 98.1\) N&middot;m.</p></div>
+<div class="ex"><h4>Example 3: induced voltage</h4><p>A winding with 100 turns per phase, winding factor 0.95 and flux per pole 0.02 Wb at 50 Hz gives \(E = 4.44\times50\times100\times0.02\times0.95 = 422\) V per phase.</p></div>
+<div class="ex"><h4>Example 4: efficiency</h4><p>A motor with 15 kW output and 1.2 kW total losses has \(\eta = 15/16.2 = 92.6\%\).</p></div></div></div></div></div><div class="em-pane" id="em-sync"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="s-prin">Principles</button><button class="em-sn" data-sub="s-field">Field and armature</button><button class="em-sn" data-sub="s-tests">Open- and short-circuit tests</button><button class="em-sn" data-sub="s-power">Power and torque <span class="dtag">Demo</span></button><button class="em-sn" data-sub="s-par">Parallel operation</button><button class="em-sn" data-sub="s-lim">Power limits</button><button class="em-sn" data-sub="s-mot">Synchronous motors</button></nav><div class="em-body"><div class="em-sub on" id="s-prin"><h2 class="em-h">Principles</h2>
+<h3>Construction</h3>
+<p>The armature winding is on the stator and the DC field winding on the rotor. A prime mover such as a turbine drives the rotor. Large high-speed generators use cylindrical (round) rotors; low-speed hydro generators use many salient poles. Small machines often use permanent magnets instead of a field winding.</p>
+<p class="eq">\[ n_s = \frac{120 f_e}{p} \]</p>
+<p>A 2-pole turbo-generator at 50 Hz turns at 3000 rpm; a 40-pole hydro generator turns at 150 rpm.</p>
+<h3>Damper windings</h3>
+<p>Bars in the rotor pole faces, shorted at the ends, damp oscillations about synchronous speed and allow a motor to start as an induction machine.</p></div><div class="em-sub" id="s-field"><h2 class="em-h">Field and armature</h2>
+<h3>Excitation</h3>
+<p>Field current is supplied through slip rings or, more commonly in large machines, by a brushless exciter mounted on the shaft. The internal EMF is \(E_f = K\phi\omega\), and its variation with field current is the open-circuit characteristic, which bends over as the iron saturates.</p>
+<h3>Armature reaction and synchronous reactance</h3>
+<p>Armature current produces its own rotating MMF that adds to the field MMF. Its effect, together with leakage flux, is represented by the synchronous reactance \(X_s = X_{ar} + X_l\).</p>
+<p class="eq">\[ \bar V = \bar E_f - jX_s\bar I - R_a\bar I \quad \text{(generator)} \]</p></div><div class="em-sub" id="s-tests"><h2 class="em-h">Open- and short-circuit tests</h2>
+<h3>Open-circuit test</h3>
+<p>The machine is driven at rated speed with the terminals open. Terminal voltage is recorded against field current to give the open-circuit characteristic.</p>
+<h3>Short-circuit test</h3>
+<p>The terminals are shorted through ammeters and field current is raised from zero. The short-circuit characteristic is linear, because the armature MMF almost cancels the field and the iron stays unsaturated.</p>
+<p class="eq">\[ X_s \approx \frac{E_{oc}}{I_{sc}}\Big|_{\text{same } I_f} \]</p>
+<p>The short-circuit ratio (field current for rated open-circuit voltage divided by field current for rated short-circuit current) is roughly the reciprocal of the per-unit synchronous reactance.</p></div><div class="em-sub" id="s-power"><h2 class="em-h">Power and torque <span class="dtag">Demo</span></h2>
+<h3>Power&ndash;angle relationship</h3>
+<p>Neglecting resistance, real power depends on the load angle \(\delta\) between \(\bar E_f\) and \(\bar V\). Reactive power depends mainly on the magnitude of \(E_f\) relative to \(V\).</p>
+<p class="eq">\[ P = \frac{3 V E_f}{X_s}\sin\delta, \qquad Q = \frac{3V(E_f\cos\delta - V)}{X_s} \]</p>
+<p>Maximum power, the steady-state stability limit, occurs at \(\delta = 90^\circ\). Practical generators operate at 15&ndash;20&deg; or so at full load.</p>
+<p>Adjust the excitation and load angle to see the phasor diagram (generator convention, \(V = 1\) pu) and the operating point on the power&ndash;angle curve.</p>
+<div class="demo" id="demo-sync"><div class="demo-ctrl"><label class="dsl">Excitation E<sub>f</sub> <input type="range" data-s="ef" min="0.5" max="2" step="0.05" value="1.4"><span data-o="ef"></span> pu</label><label class="dsl">Load angle &delta; <input type="range" data-s="dl" min="-60" max="120" step="1" value="25"><span data-o="dl"></span>&deg;</label><label class="dsl">X<sub>s</sub> <input type="range" data-s="xs" min="0.5" max="2" step="0.05" value="1"><span data-o="xs"></span> pu</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="s-par"><h2 class="em-h">Parallel operation</h2>
+<h3>Stand-alone generator</h3>
+<p>An isolated generator's terminal voltage depends on load current and power factor: lagging loads cause the voltage to fall, leading loads cause it to rise. The governor sets frequency and the excitation system sets voltage.</p>
+<h3>Paralleling conditions</h3>
+<p>Before closing the breaker onto a live system, the incoming machine must match the system in voltage magnitude, frequency, phase sequence and phase angle. A synchroscope or automatic synchroniser checks these.</p>
+<h3>Infinite bus</h3>
+<p>Connected to a large grid, the generator's voltage and frequency are fixed by the system. Increasing the prime-mover torque increases real power; increasing field current increases reactive power output. Load sharing between similar machines follows their governor droop characteristics:</p>
+<p class="eq">\[ f = f_{nl} - S_p P \]</p></div><div class="em-sub" id="s-lim"><h2 class="em-h">Power limits</h2>
+<h3>Capability chart</h3>
+<p>The allowed operating region in the P&ndash;Q plane is bounded by:</p>
+<ul class="em-list"><li><strong>Armature current limit</strong>: a circle of radius \(3VI_{rated}\) centred on the origin.</li><li><strong>Field current limit</strong>: a circle of radius \(3VE_{f,max}/X_s\) centred at \(Q = -3V^2/X_s\).</li><li><strong>Prime-mover limit</strong>: the maximum turbine power.</li><li><strong>Stability limit</strong>: a practical margin below \(\delta = 90^\circ\) in under-excited operation.</li></ul>
+<p>These limits explain why generators are rated in MVA at a stated power factor, typically 0.85&ndash;0.9 lagging.</p></div><div class="em-sub" id="s-mot"><h2 class="em-h">Synchronous motors</h2>
+<h3>Operation</h3>
+<p>As a motor, \(\bar V = \bar E_f + jX_s\bar I\). Speed is fixed by supply frequency, and load torque is met by an increase in load angle.</p>
+<h3>V-curves</h3>
+<p>At constant load, plotting armature current against field current gives a V-shaped curve with its minimum at unity power factor. An over-excited motor supplies reactive power and can correct the power factor of a plant.</p>
+<h3>Starting</h3>
+<p>A synchronous motor cannot start on a fixed-frequency supply. It is started either as an induction motor using its damper winding, or by a variable-frequency drive. With modern drives, permanent magnet synchronous motors are now widely used in variable-speed applications.</p></div></div></div></div><div class="em-pane" id="em-ind"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="m-intro">Introduction and construction</button><button class="em-sn" data-sub="m-prin">Principles of operation</button><button class="em-sn" data-sub="m-ckt">Equivalent circuit</button><button class="em-sn" data-sub="m-trq">Torque&ndash;speed <span class="dtag">Demo</span></button><button class="em-sn" data-sub="m-std">Standardisation</button><button class="em-sn" data-sub="m-par">Parameters</button><button class="em-sn" data-sub="m-start">Starting</button><button class="em-sn" data-sub="m-speed">Speed control</button><button class="em-sn" data-sub="m-gen">Induction generators</button></nav><div class="em-body"><div class="em-sub on" id="m-intro"><h2 class="em-h">Introduction and construction</h2>
+<h3>The general-purpose motor</h3>
+<p>Three-phase induction motors are relatively cheap, robust and able to start directly from an AC supply. They drive most industrial loads, although permanent magnet machines with drives increasingly compete with them where efficiency matters.</p>
+<h3>Construction</h3>
+<ul class="em-list"><li><strong>Stator</strong>: a laminated core with a distributed three-phase winding.</li><li><strong>Cage rotor</strong>: aluminium or copper bars shorted by end rings, usually skewed to reduce noise and cogging.</li><li><strong>Wound rotor</strong>: a three-phase winding brought out through slip rings, allowing external resistance for starting or speed control.</li></ul></div><div class="em-sub" id="m-prin"><h2 class="em-h">Principles of operation</h2>
+<h3>Slip</h3>
+<p>The rotating stator field induces voltages in the rotor conductors only when the rotor turns slower than the field. The relative speed is expressed as slip:</p>
+<p class="eq">\[ s = \frac{n_s - n}{n_s}, \qquad f_r = s\,f_e \]</p>
+<p>Rotor currents produce their own field, which rotates at synchronous speed relative to the stator, so a steady torque results. Full-load slip is typically 1&ndash;5%.</p></div><div class="em-sub" id="m-ckt"><h2 class="em-h">Equivalent circuit</h2>
+<h3>Per-phase model</h3>
+<p>The stator resistance and leakage reactance \(R_1, X_1\), the magnetising reactance \(X_m\), and the rotor branch referred to the stator, \(X_2'\) and \(R_2'/s\), represent balanced steady-state operation.</p>
+<h3>Power flow</h3>
+<p class="eq">\[ P_{ag} = 3 I_2'^2 \frac{R_2'}{s}, \quad P_{cu2} = s\,P_{ag}, \quad P_{conv} = (1-s)P_{ag}, \quad T_{ind} = \frac{P_{ag}}{\omega_s} \]</p>
+<p>The air-gap power divides between rotor copper loss and converted mechanical power in the ratio \(s : (1-s)\). Operating at high slip is therefore inherently inefficient.</p></div><div class="em-sub" id="m-trq"><h2 class="em-h">Torque&ndash;speed <span class="dtag">Demo</span></h2>
+<h3>Thevenin simplification</h3>
+<p>Replacing the stator side with its Thevenin equivalent gives the induced torque directly:</p>
+<p class="eq">\[ T = \frac{3 V_{th}^2 R_2'/s}{\omega_s\left[(R_{th}+R_2'/s)^2 + (X_{th}+X_2')^2\right]} \]</p>
+<p class="eq">\[ s_{T_{max}} = \frac{R_2'}{\sqrt{R_{th}^2+(X_{th}+X_2')^2}}, \qquad T_{max} = \frac{3V_{th}^2}{2\omega_s\left[R_{th}+\sqrt{R_{th}^2+(X_{th}+X_2')^2}\right]} \]</p>
+<p>The curve has three regions: <strong>braking</strong> (\(s &gt; 1\)), <strong>motoring</strong> (\(0 &lt; s &lt; 1\)) and <strong>generating</strong> (\(s &lt; 0\)). Maximum torque does not depend on rotor resistance, but the slip at which it occurs does.</p>
+<p>The example motor is 400 V, 4-pole. Vary the voltage, frequency and rotor resistance; with V/f selected, voltage follows frequency.</p>
+<div class="demo" id="demo-im"><div class="demo-ctrl"><label class="dsl">Voltage <input type="range" data-s="v" min="0.3" max="1.1" step="0.05" value="1"><span data-o="v"></span> pu</label><label class="dsl">Frequency <input type="range" data-s="f" min="10" max="60" step="1" value="50"><span data-o="f"></span> Hz</label><label class="dsl">Rotor resistance <input type="range" data-s="r2" min="0.5" max="4" step="0.1" value="1"><span data-o="r2"></span>&times;</label><label class="dsl"><input type="checkbox" data-c="vf" checked> V/f control</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="m-std"><h2 class="em-h">Standardisation</h2>
+<h3>Design classes</h3>
+<p>Standards group cage motors by their torque&ndash;speed shape. IEC 60034-12 defines designs N (normal starting torque) and H (high starting torque); NEMA MG 1 defines designs A to D, from low-slip, high-efficiency designs to high-slip, high-starting-torque designs for loads such as hoists.</p>
+<h3>Efficiency and frames</h3>
+<p>Standard frame sizes, keyed to shaft height, make motors of the same rating interchangeable between manufacturers. Minimum efficiency classes (IE2 to IE4 under IEC 60034-30-1) are set by regulation in many countries.</p></div><div class="em-sub" id="m-par"><h2 class="em-h">Parameters</h2>
+<h3>DC test</h3>
+<p>A DC voltage across two terminals gives the stator resistance \(R_1\).</p>
+<h3>No-load test</h3>
+<p>At rated voltage with no load, slip is nearly zero and the rotor branch is effectively open. The input gives the magnetising reactance and the combined core and mechanical losses.</p>
+<h3>Locked-rotor test</h3>
+<p>With the rotor blocked and reduced voltage applied to drive rated current, the magnetising branch can be neglected. The test gives \(R_1 + R_2'\) and \(X_1 + X_2'\), usually split using the design class.</p></div><div class="em-sub" id="m-start"><h2 class="em-h">Starting</h2>
+<h3>Starting current</h3>
+<p>Direct-on-line starting draws 5&ndash;8 times rated current, which can cause unacceptable voltage dips on weak supplies.</p>
+<ul class="em-list"><li><strong>Star&ndash;delta</strong>: starting in star reduces line current and torque to one third.</li><li><strong>Autotransformer</strong>: reduced voltage from transformer taps.</li><li><strong>Soft starter</strong>: thyristors ramp the voltage.</li><li><strong>Variable-speed drive</strong>: starts at low frequency with rated current and full torque.</li><li><strong>Wound rotor</strong>: external rotor resistance raises starting torque while limiting current.</li></ul></div><div class="em-sub" id="m-speed"><h2 class="em-h">Speed control</h2>
+<h3>Methods</h3>
+<ul class="em-list"><li><strong>Pole changing</strong>: fixed speeds from windings that can be reconnected for different pole numbers.</li><li><strong>Line voltage</strong>: limited range, mainly for fan loads.</li><li><strong>Rotor resistance</strong>: wound-rotor machines, at the cost of rotor loss.</li><li><strong>Variable frequency</strong>: the dominant method. Constant V/f holds flux and torque capability below base speed; above base speed, voltage is limited and the motor operates in field weakening.</li><li><strong>Field-oriented control</strong>: independent control of flux and torque current for fast, precise dynamic response.</li></ul></div><div class="em-sub" id="m-gen"><h2 class="em-h">Induction generators</h2>
+<h3>Generating operation</h3>
+<p>Driven above synchronous speed, slip becomes negative and the machine delivers real power while still drawing magnetising reactive power from the supply.</p>
+<h3>Applications</h3>
+<p>Isolated induction generators can self-excite using capacitor banks, but voltage and frequency vary with load. Doubly fed induction generators, with a partially rated converter in the rotor circuit, are widely used in wind turbines because they allow variable-speed operation.</p></div></div></div></div><div class="em-pane" id="em-other"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="o-intro">Overview</button><button class="em-sn" data-sub="o-1ph">Single-phase induction</button><button class="em-sn" data-sub="o-rel">Reluctance and PM torque <span class="dtag">Demo</span></button><button class="em-sn" data-sub="o-pm">Permanent magnet machines</button><button class="em-sn" data-sub="o-vf">Variable-flux machines</button><button class="em-sn" data-sub="o-wffsm">Flux-switching machines</button><button class="em-sn" data-sub="o-solid">Solid-rotor machines</button><button class="em-sn" data-sub="o-srm">Switched reluctance and stepper</button></nav><div class="em-body"><div class="em-sub on" id="o-intro"><h2 class="em-h">Overview</h2>
+<h3>Beyond the classical machines</h3>
+<p>Several machine types offer higher efficiency, greater torque density or less reliance on rare-earth magnets than DC, wound-field synchronous and induction machines. Most need power-electronic drives, and they are the main subjects of research in the AMPS Lab.</p></div><div class="em-sub" id="o-1ph"><h2 class="em-h">Single-phase induction</h2>
+<h3>Two counter-rotating fields</h3>
+<p>A single winding produces a pulsating field, which can be resolved into two equal fields rotating in opposite directions. At standstill their torques cancel, so the motor needs an auxiliary winding, often with a series capacitor, to create a starting field. Once running, the forward field dominates.</p></div><div class="em-sub" id="o-rel"><h2 class="em-h">Reluctance and PM torque <span class="dtag">Demo</span></h2>
+<h3>Torque components</h3>
+<p>In the rotor (d&ndash;q) reference frame, torque has a magnet component and a reluctance component. With current magnitude \(I\) at angle \(\beta\) from the q-axis, \(i_d = -I\sin\beta\) and \(i_q = I\cos\beta\):</p>
+<p class="eq">\[ T = \tfrac32\,\tfrac p2\left[\lambda_m i_q + (L_d - L_q)\,i_d\,i_q\right] \]</p>
+<ul class="em-list"><li><strong>SynRM</strong>: \(\lambda_m = 0\); torque comes from saliency alone and peaks at \(\beta = 45^\circ\).</li><li><strong>Surface PM</strong>: \(L_d \approx L_q\); torque is all magnet torque and peaks at \(\beta = 0\).</li><li><strong>Interior PM and PM-assisted SynRM</strong>: both components combine, and the best current angle lies between.</li><li><strong>Variable-flux PM</strong>: \(\lambda_m\) itself is adjustable, by re-magnetising the AlNiCo magnets.</li></ul>
+<p>Adjust the magnet flux linkage and saliency to see each component and the maximum-torque-per-ampere (MTPA) angle.</p>
+<div class="demo" id="demo-rel"><div class="demo-ctrl"><label class="dsl">Magnet flux &lambda;<sub>m</sub> <input type="range" data-s="lm" min="0" max="1" step="0.05" value="0.5"><span data-o="lm"></span> pu</label><label class="dsl">Saliency L<sub>q</sub>/L<sub>d</sub> <input type="range" data-s="sal" min="1" max="6" step="0.1" value="3"><span data-o="sal"></span></label><label class="dsl">Current I <input type="range" data-s="ii" min="0.2" max="1.5" step="0.05" value="1"><span data-o="ii"></span> pu</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="o-pm"><h2 class="em-h">Permanent magnet machines</h2>
+<h3>Surface and interior magnets</h3>
+<p>Surface-mounted magnets give a nearly uniform air gap and pure magnet torque. Interior magnets are mechanically protected, add reluctance torque and allow a wide constant-power range through field weakening.</p>
+<h3>Considerations</h3>
+<p>PM machines offer high efficiency and torque density, and they are standard in electric vehicles. Their back EMF at high speed, the risk of magnet demagnetisation at high temperature, and the cost and supply of rare-earth materials shape their design.</p></div><div class="em-sub" id="o-vf"><h2 class="em-h">Variable-flux machines</h2>
+<h3>Adjustable magnetisation</h3>
+<p>Low-coercivity magnets such as AlNiCo can be partly demagnetised or re-magnetised by short d-axis current pulses from the inverter. The magnet flux can then be set high for low-speed torque and low at high speed. This extends the constant-power range, reduces field-weakening current and lowers the required inverter rating.</p>
+<h3>Research questions</h3>
+<p>Current work includes machine topologies that protect the magnet operating point, hybrid rotors combining interior PM and variable-flux sections, and control that limits torque pulsation during magnetisation-state changes.</p></div><div class="em-sub" id="o-wffsm"><h2 class="em-h">Flux-switching machines</h2>
+<h3>Wound-field flux switching</h3>
+<p>Both the field winding and the armature winding sit on the stator, and the rotor is a simple salient iron structure. As the rotor turns, flux linking each armature coil reverses polarity, producing an AC back EMF. The machine has no magnets and no rotor windings, so it is robust and suits high-speed or high-temperature use, and its excitation can be adjusted.</p></div><div class="em-sub" id="o-solid"><h2 class="em-h">Solid-rotor machines</h2>
+<h3>Solid steel rotors</h3>
+<p>A rotor machined from a single piece of steel, sometimes with slits or a copper coating, withstands very high speeds. Torque comes from eddy currents induced in the rotor surface, whose skin depth depends on slip frequency. The rotor is robust but less efficient than a laminated cage rotor, so electromagnetic design of the surface region is critical.</p></div><div class="em-sub" id="o-srm"><h2 class="em-h">Switched reluctance and stepper</h2>
+<h3>Switched reluctance</h3>
+<p>Concentrated coils on salient stator poles are energised in sequence to pull a salient rotor into alignment. The machine is simple, cheap and fault-tolerant, but it needs a dedicated converter and careful control of torque ripple and acoustic noise.</p>
+<h3>Stepper motors</h3>
+<p>Steppers move in discrete angular steps for each pulse, which allows open-loop position control in printers, instruments and actuators.</p></div></div></div></div>
   </div>
 </section>
 
@@ -687,12 +808,9 @@
       if(panel&&el!==panel){setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo(0,y)},30)}
       else{window.scrollTo(0,0)}
     }
-    document.querySelectorAll('.em-tab').forEach(function(b){b.addEventListener('click',function(){
-      document.querySelectorAll('.em-tab').forEach(function(x){x.classList.toggle('active',x===b)});
-      document.querySelectorAll('.em-pane').forEach(function(p){p.classList.toggle('active',p.id===b.dataset.em)});
-    })});
     window.addEventListener('hashchange',route); route();
   })();
 </script>
+<script src="machines.js?v=1" defer></script>
 </body>
 </html>
