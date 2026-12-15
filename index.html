@@ -144,6 +144,15 @@
   @media (max-width:900px){.cap-grid{grid-template-columns:1fr 1fr}.lab-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.lab-grid{grid-template-columns:1fr}}
 
+  /* Tabbed navigation */
+  .js-tabs .panel{display:none}
+  .js-tabs .panel.active{display:block;animation:fadein .35s ease}
+  .js-tabs:not(.home) .hero{display:none}
+  .js-tabs footer.panel.active{padding:76px 0}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  nav a.current{color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:4px}
+  .copyright{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
+
   footer{padding:48px 0;color:var(--muted);font-size:.9rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
   .contact a{display:block}
@@ -172,6 +181,7 @@
     <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
     <nav>
       <ul id="menu">
+        <li><a href="#top">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#areas">Research Areas</a></li>
         <li><a href="#methods">Methods</a></li>
@@ -213,7 +223,7 @@
 </div>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" class="panel">
   <div class="wrap">
     <div class="eyebrow">About</div>
     <h2>Research profile</h2>
@@ -235,7 +245,7 @@
 </section>
 
 <!-- RESEARCH AREAS OVERVIEW -->
-<section id="areas">
+<section id="areas" class="panel">
   <div class="wrap">
     <div class="eyebrow">Research Areas</div>
     <h2>Five connected research themes</h2>
@@ -393,7 +403,7 @@
 </section>
 
 <!-- METHODS -->
-<section id="methods">
+<section id="methods" class="panel">
   <div class="wrap">
     <div class="eyebrow">Methods and Tools</div>
     <h2>How the work is done</h2>
@@ -408,7 +418,7 @@
 </section>
 
 <!-- FACILITIES -->
-<section id="facilities">
+<section id="facilities" class="panel">
   <div class="wrap">
     <div class="eyebrow">Research Facilities</div>
     <h2>Laboratory and test facilities</h2>
@@ -449,7 +459,7 @@
 </section>
 
 <!-- COLLABORATION -->
-<section id="collaboration">
+<section id="collaboration" class="panel">
   <div class="wrap">
     <div class="eyebrow">Collaboration</div>
     <h2>Partners and collaborators</h2>
@@ -467,7 +477,7 @@
 </section>
 
 <!-- STUDENTS / TEACHING -->
-<section id="students">
+<section id="students" class="panel">
   <div class="wrap">
     <div class="eyebrow">Teaching and Supervision</div>
     <h2>Students and teaching</h2>
@@ -492,7 +502,7 @@
 </section>
 
 <!-- PUBLICATIONS -->
-<section id="publications">
+<section id="publications" class="panel">
   <div class="wrap">
     <div class="eyebrow">Publications</div>
     <h2>Selected publications</h2>
@@ -549,7 +559,7 @@
 </section>
 
 <!-- CONTACT -->
-<footer id="contact">
+<footer id="contact" class="panel">
   <div class="wrap">
     <div>
       <h3 style="color:var(--navy);font-size:1.2rem">Contact</h3>
@@ -563,14 +573,27 @@
       <a href="https://www.linkedin.com/in/masisi" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.wits.ac.za/eie/" target="_blank" rel="noopener">School of Electrical and Information Engineering</a>
     </div>
-    <div style="width:100%;border-top:1px solid var(--line);padding-top:16px;margin-top:8px">&copy; <span id="yr"></span> Lesedi Masisi. Last updated December 2026.</div>
   </div>
 </footer>
+<div class="copyright"><div class="wrap">&copy; <span id="yr"></span> Lesedi Masisi. Last updated December 2026.</div></div>
 
 <script>
   (function(){
     document.getElementById('yr').textContent=new Date().getFullYear();
     document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+    var body=document.body; body.classList.add('js-tabs');
+    var panels=[].slice.call(document.querySelectorAll('.panel'));
+    var links=[].slice.call(document.querySelectorAll('#menu a'));
+    function route(){
+      var id=decodeURIComponent(location.hash.slice(1)), el=id?document.getElementById(id):null;
+      var panel=el?(el.classList.contains('panel')?el:el.closest('.panel')):null;
+      panels.forEach(function(p){p.classList.toggle('active',p===panel)});
+      body.classList.toggle('home',!panel);
+      links.forEach(function(a){var t=a.getAttribute('href').slice(1);a.classList.toggle('current',panel?t===panel.id:t==='top')});
+      if(panel&&el!==panel){setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo(0,y)},30)}
+      else{window.scrollTo(0,0)}
+    }
+    window.addEventListener('hashchange',route); route();
   })();
 </script>
 </body>
