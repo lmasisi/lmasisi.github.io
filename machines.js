@@ -252,7 +252,7 @@
   Demo('demo-im', 330, function (g, W, H, d) {
     var f = d.s.f, vf = d.s.vf, vpu = vf ? Math.min(1, f / 50) * (d.s.v) : d.s.v;
     var Vph = 400 / Math.sqrt(3) * vpu, p = 4, ws = 4 * Math.PI * f / p, ns = 120 * f / p;
-    var R1 = 0.3, R2 = 0.25 * d.s.r2, k = f / 50, X1 = 0.8 * k, X2 = 0.8 * k, Xm = 25 * k;
+    var R1 = 0.3, R2 = 0.4 * d.s.r2, k = f / 50, X1 = 0.8 * k, X2 = 0.8 * k, Xm = 25 * k;
     // Thevenin
     var zr = R1, zi = X1 + Xm, mag = Math.hypot(zr, zi);
     var Vth = Vph * Xm / mag;
@@ -297,7 +297,7 @@
     g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(best), F.Y(bv), 5, 0, 2 * Math.PI); g.fill();
     var lx = W - 210; label(g, '— Total', lx, 40, C.copper); label(g, '- - Magnet torque', lx, 58, C.teal); label(g, '- - Reluctance torque', lx, 76, C.c);
     var kind = lm === 0 ? 'synchronous reluctance machine' : sal <= 1.05 ? 'surface PM machine' : 'interior PM / PM-assisted SynRM';
-    return 'Behaves as a <b>' + kind + '</b>. MTPA angle β = <b>' + best.toFixed(1) + '&deg;</b>, peak torque <b>' + bv.toFixed(2) +
+    return 'Behaves as ' + (kind.charAt(0) === 'i' ? 'an' : 'a') + ' <b>' + kind + '</b>. MTPA angle β = <b>' + best.toFixed(1) + '&deg;</b>, peak torque <b>' + bv.toFixed(2) +
       ' pu</b>. Lowering &lambda;<sub>m</sub> mimics reducing the magnetisation state of a variable-flux machine.';
   }, false);
 
