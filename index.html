@@ -144,6 +144,33 @@
   @media (max-width:900px){.cap-grid{grid-template-columns:1fr 1fr}.lab-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.lab-grid{grid-template-columns:1fr}}
 
+  /* Electrical machines notes */
+  .em-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 26px;border-bottom:1px solid var(--line)}
+  .em-tab{background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;font:600 .93rem Inter,sans-serif;color:var(--ink-soft);cursor:pointer;margin-bottom:-1px}
+  .em-tab:hover{color:var(--copper)}
+  .em-tab.active{color:var(--navy);border-bottom-color:var(--copper)}
+  .em-pane{display:none;animation:fadein .3s ease}
+  .em-pane.active{display:block}
+  .em-pane h3{font-size:1.2rem;color:var(--navy);margin-top:1.2em}
+  .em-pane h3:first-child{margin-top:0}
+  .em-pane p{color:var(--ink-soft)}
+  .em-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:36px}
+  .em-side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .em-side h4{color:var(--navy);margin-top:1em}
+  .em-side h4:first-child{margin-top:0}
+  .em-list{padding-left:20px;color:var(--ink-soft)}
+  .em-list li{margin:6px 0}
+  .em-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .em-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--copper);border-radius:8px;padding:20px}
+  .em-card h4{color:var(--navy);font-size:1.05rem}
+  .em-card p{font-size:.93rem}
+  .eq{overflow-x:auto;color:var(--ink)}
+  .em-table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .em-table th,.em-table td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  .em-table th{color:var(--navy)}
+  @media (max-width:900px){.em-grid{grid-template-columns:1fr}.em-cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.em-cards{grid-template-columns:1fr}}
+
   /* Tabbed navigation */
   .js-tabs .panel{display:none}
   .js-tabs .panel.active{display:block;animation:fadein .35s ease}
@@ -172,6 +199,8 @@
     .grid,.methods{grid-template-columns:1fr}
   }
 </style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
 
@@ -184,10 +213,8 @@
         <li><a href="#top">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#areas">Research Areas</a></li>
-        <li><a href="#methods">Methods</a></li>
+        <li><a href="#machines">Electrical Machines</a></li>
         <li><a href="#facilities">Facilities</a></li>
-        <li><a href="#collaboration">Collaboration</a></li>
-        <li><a href="#students">Students</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -212,7 +239,7 @@
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#areas">Explore research areas</a>
-        <a class="btn btn-ghost" href="#students">Prospective students</a>
+        <a class="btn btn-ghost" href="#machines">Electrical machines notes</a>
       </div>
     </div>
     <figure class="hero-fig">
@@ -257,7 +284,7 @@
       <div class="card theme-card tc3" style="--bg:url('images/themes/transport.svg')"><div class="num">03</div><h3>Transportation Electrification</h3><p>Electric and hybrid vehicles, heavy-duty electric trucks, battery health estimation and charging solutions for African conditions.</p><a class="more" href="#t3">Read more &rarr;</a></div>
       <div class="card theme-card tc4" style="--bg:url('images/themes/grid.svg')"><div class="num">04</div><h3>Power Systems and Grid Integration</h3><p>Battery storage for voltage regulation, data centre demand on the South African grid, and intelligent fault analysis for transmission networks.</p><a class="more" href="#t4">Read more &rarr;</a></div>
       <div class="card theme-card tc5" style="--bg:url('images/themes/data.svg')"><div class="num">05</div><h3>Data-Driven and AI Methods</h3><p>Machine learning and large industrial datasets applied to motor efficiency, thermal performance, fault analysis and rapid machine prototyping.</p><a class="more" href="#t5">Read more &rarr;</a></div>
-      <div class="card" style="background:var(--copper-soft);border-color:#ead3bf"><div class="num">&rarr;</div><h3>Methods and Tools</h3><p>Finite element analysis, analytical modelling, simulation and laboratory validation underpin every theme.</p><a class="more" href="#methods">See methods &rarr;</a></div>
+      <div class="card" style="background:var(--copper-soft);border-color:#ead3bf"><div class="num">&rarr;</div><h3>Electrical Machines Notes</h3><p>Concise notes on machine fundamentals, synchronous and induction machines, and the advanced machine types studied in the lab.</p><a class="more" href="#machines">Read the notes &rarr;</a></div>
     </div>
 
     <!-- THEME 1 -->
@@ -402,17 +429,116 @@
   </div>
 </section>
 
-<!-- METHODS -->
-<section id="methods" class="panel">
+<!-- ELECTRICAL MACHINES -->
+<section id="machines" class="panel">
   <div class="wrap">
-    <div class="eyebrow">Methods and Tools</div>
-    <h2>How the work is done</h2>
-    <p class="intro">Every theme combines analytical modelling with numerical simulation and, where possible, laboratory or industrial validation.</p>
-    <div class="methods">
-      <div class="method"><h4>Electromagnetic design</h4><ul><li>Finite element analysis (FEMM)</li><li>Siemens Simcenter MAGNET</li><li>Ansys Maxwell</li><li>Lua-scripted parametric studies</li><li>Analytical and impedance models</li></ul></div>
-      <div class="method"><h4>Drives and control</h4><ul><li>MATLAB/Simulink</li><li>Model predictive control</li><li>Multilevel modulation strategies</li></ul></div>
-      <div class="method"><h4>Power systems</h4><ul><li>DIgSILENT PowerFactory</li><li>PSS/E</li><li>IEEE test feeders</li></ul></div>
-      <div class="method"><h4>Data and AI</h4><ul><li>Python data pipelines</li><li>Machine learning</li><li>Industrial test datasets</li></ul></div>
+    <div class="eyebrow">Electrical Machines</div>
+    <h2>Electrical machines: notes and overview</h2>
+    <p class="intro">These notes summarise the principles of electrical machines, from basic electromechanics to the advanced machine types studied in the AMPS Lab. They are intended as a concise reference for students and collaborators.</p>
+
+    <div class="em-tabs" role="tablist">
+      <button class="em-tab active" data-em="em-intro" role="tab">Introduction</button>
+      <button class="em-tab" data-em="em-fund" role="tab">Fundamentals</button>
+      <button class="em-tab" data-em="em-sync" role="tab">Synchronous Machines</button>
+      <button class="em-tab" data-em="em-ind" role="tab">Induction Machines</button>
+      <button class="em-tab" data-em="em-other" role="tab">Other Machines</button>
+    </div>
+
+    <!-- Introduction -->
+    <div class="em-pane active" id="em-intro">
+      <div class="em-grid">
+        <div>
+          <h3>What an electrical machine does</h3>
+          <p>An electrical machine converts energy between electrical and mechanical form through a magnetic field. The same machine can act as a <strong>motor</strong>, producing torque that drives a load, or as a <strong>generator</strong>, absorbing mechanical torque and delivering electrical power. Motors drive most of the world's pumps, fans, compressors, conveyors and vehicles, so their efficiency has a direct effect on national energy demand.</p>
+          <h3>How the notes are organised</h3>
+          <ul class="em-list">
+            <li><strong>Fundamentals</strong>: rotational mechanics, power, rotating magnetic fields, torque production and losses.</li>
+            <li><strong>Synchronous machines</strong>: wound-field machines, excitation control, power-angle behaviour.</li>
+            <li><strong>Induction machines</strong>: slip, the per-phase equivalent circuit, torque&ndash;speed behaviour and variable-speed operation.</li>
+            <li><strong>Other machines</strong>: reluctance, permanent magnet, variable-flux, flux-switching and solid-rotor machines, which are the focus of current research.</li>
+          </ul>
+        </div>
+        <div class="em-side">
+          <h4>Main machine families</h4>
+          <table class="em-table">
+            <tr><th>Family</th><th>Rotor</th><th>Speed</th></tr>
+            <tr><td>DC</td><td>Wound armature, commutator</td><td>Variable</td></tr>
+            <tr><td>Synchronous</td><td>Field winding or magnets</td><td>Locked to supply</td></tr>
+            <tr><td>Induction</td><td>Cage or wound</td><td>Slightly below synchronous</td></tr>
+            <tr><td>Reluctance</td><td>Salient iron, no winding</td><td>Synchronous (SynRM)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fundamentals -->
+    <div class="em-pane" id="em-fund">
+      <div class="em-cards">
+        <div class="em-card"><h4>Torque balance</h4><p>The shaft obeys the rotational form of Newton's second law. In steady state the electromagnetic torque equals the load torque.</p><p class="eq">\[ J\frac{d\omega_m}{dt} = T_e - T_L - B\omega_m \]</p><p>A motor's torque acts in the direction of rotation; a generator's torque opposes it.</p></div>
+        <div class="em-card"><h4>Mechanical power and speed</h4><p>Power is the product of torque and angular speed. Speed in revolutions per minute converts to radians per second as shown.</p><p class="eq">\[ P_m = T\,\omega_m, \qquad \omega_m = \frac{2\pi n}{60} \]</p></div>
+        <div class="em-card"><h4>Rotating magnetic field</h4><p>Three windings displaced by 120&deg; and fed with balanced three-phase currents produce a field of constant magnitude that rotates at synchronous speed.</p><p class="eq">\[ n_s = \frac{120 f}{p} \]</p><p>where \(f\) is the supply frequency and \(p\) the number of poles.</p></div>
+        <div class="em-card"><h4>Torque production</h4><p>Torque arises from the interaction of stator and rotor fields (alignment torque) and from rotor saliency (reluctance torque). In the rotor reference frame of a synchronous machine:</p><p class="eq">\[ T_e = \tfrac{3}{2}\tfrac{p}{2}\left[\lambda_m i_q + (L_d - L_q)\, i_d i_q\right] \]</p></div>
+        <div class="em-card"><h4>Losses and efficiency</h4><p>Losses comprise winding (copper) loss, core loss from hysteresis and eddy currents, friction and windage, and stray load loss.</p><p class="eq">\[ \eta = \frac{P_{out}}{P_{out} + P_{loss}} \]</p></div>
+        <div class="em-card"><h4>DC and AC machines</h4><p>A DC machine uses a commutator to keep armature current aligned with the field. AC machines replace the commutator with a rotating field produced by distributed windings, which is why power electronics now dominate machine control.</p></div>
+      </div>
+    </div>
+
+    <!-- Synchronous -->
+    <div class="em-pane" id="em-sync">
+      <div class="em-grid">
+        <div>
+          <h3>Operating principle</h3>
+          <p>The rotor carries a DC field winding, or permanent magnets, and locks onto the rotating stator field. The rotor therefore turns at exactly synchronous speed, whatever the load, until it is pulled out of step.</p>
+          <h3>Per-phase model</h3>
+          <p>Neglecting armature resistance, the machine is represented by an internal EMF \(E_f\) behind the synchronous reactance \(X_s\):</p>
+          <p class="eq">\[ \vec V = \vec E_f - jX_s \vec I \quad\text{(generator)} \]</p>
+          <h3>Power&ndash;angle relationship</h3>
+          <p>Real power depends on the load angle \(\delta\) between \(E_f\) and \(V\). Maximum power, and hence the stability limit, occurs at \(\delta = 90^\circ\) for a round-rotor machine.</p>
+          <p class="eq">\[ P = \frac{3 V E_f}{X_s}\sin\delta \]</p>
+        </div>
+        <div class="em-side">
+          <h4>Excitation and power factor</h4>
+          <p>Field current controls reactive power. An over-excited machine supplies reactive power (leading power factor as a motor); an under-excited machine absorbs it. This relationship is shown by the machine's V-curves.</p>
+          <h4>Applications</h4>
+          <ul class="em-list"><li>Utility generators in coal, nuclear and hydro stations</li><li>Large constant-speed drives and power-factor correction</li><li>Permanent magnet variants for traction and wind generation</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Induction -->
+    <div class="em-pane" id="em-ind">
+      <div class="em-grid">
+        <div>
+          <h3>Operating principle</h3>
+          <p>The rotating stator field induces currents in a short-circuited rotor cage. Torque is produced only when the rotor turns slower than the field, so the machine runs with a small <strong>slip</strong>:</p>
+          <p class="eq">\[ s = \frac{n_s - n}{n_s} \]</p>
+          <h3>Per-phase equivalent circuit</h3>
+          <p>The stator resistance and leakage reactance \(R_1, X_1\), the magnetising reactance \(X_m\), and the referred rotor branch \(X_2'\) and \(R_2'/s\) describe balanced steady-state operation. Power divides in the rotor as follows:</p>
+          <p class="eq">\[ P_{ag} = 3 I_2'^2 \frac{R_2'}{s}, \quad P_{cu2} = s P_{ag}, \quad P_{mech} = (1-s) P_{ag}, \quad T_e = \frac{P_{ag}}{\omega_s} \]</p>
+        </div>
+        <div class="em-side">
+          <h4>Torque&ndash;speed behaviour</h4>
+          <p>Torque rises almost linearly with slip near synchronous speed, reaches a breakdown maximum, and falls towards standstill. Rotor resistance sets where the maximum occurs.</p>
+          <h4>Variable-speed operation</h4>
+          <p>Holding the ratio \(V/f\) constant keeps the air-gap flux constant, so an inverter can vary speed while retaining full torque capability.</p>
+          <h4>Efficiency testing</h4>
+          <p>Efficiency is determined by direct load tests or loss segregation, as set out in IEC 60034-2-1. The AMPS Lab's work on industrial test certificates builds on these methods.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other -->
+    <div class="em-pane" id="em-other">
+      <p class="intro" style="margin-bottom:22px">Beyond the classical families, several machine types offer higher efficiency, greater torque density or reduced reliance on rare-earth magnets. These are the main subjects of research in the AMPS Lab.</p>
+      <div class="em-cards">
+        <div class="em-card"><h4>Synchronous reluctance (SynRM)</h4><p>A rotor of laminated iron with flux barriers produces torque purely from the difference between \(L_d\) and \(L_q\). It has no rotor copper loss and no magnets, and it needs an inverter drive.</p></div>
+        <div class="em-card"><h4>Permanent magnet synchronous (PMSM)</h4><p>Magnets on or inside the rotor give high torque density and efficiency. Interior-magnet designs add reluctance torque and are standard in hybrid and electric vehicles.</p></div>
+        <div class="em-card"><h4>Variable-flux PM machines</h4><p>Low-coercivity AlNiCo magnets are re-magnetised in service by current pulses, so the magnet flux can be reduced at high speed. This widens the constant-power range and lowers inverter rating.</p></div>
+        <div class="em-card"><h4>Wound-field flux-switching (WFFSM)</h4><p>Both field and armature windings sit on the stator, with a simple salient iron rotor. The machine is robust, magnet-free and has adjustable excitation.</p></div>
+        <div class="em-card"><h4>Solid-rotor induction machines</h4><p>A rotor of solid steel withstands very high speeds and harsh conditions. Its eddy-current behaviour links to wider electromagnetic phenomena studied in the lab.</p></div>
+        <div class="em-card"><h4>Switched reluctance (SRM)</h4><p>Concentrated stator coils are switched in sequence to pull a salient rotor into alignment. The machine is simple and fault-tolerant, but its torque ripple and acoustic noise need careful control.</p></div>
+      </div>
+      <p style="margin-top:22px"><a href="#t1">See the Electric Machine Design research theme &rarr;</a></p>
     </div>
   </div>
 </section>
@@ -454,49 +580,6 @@
         <figure class="lab-fig"><a href="images/lab/converter-dc-link.jpg" target="_blank" rel="noopener"><img src="images/lab/converter-dc-link.jpg" alt="Converter DC-link assembly" loading="lazy"></a><figcaption><strong>Converter DC-link assembly</strong>DC-link capacitor bank and heatsink assembly for converter and multilevel inverter experiments.</figcaption></figure>
         <figure class="lab-fig"><a href="images/lab/control-interface.jpg" target="_blank" rel="noopener"><img src="images/lab/control-interface.jpg" alt="Sensing and control interface" loading="lazy"></a><figcaption><strong>Sensing and control interface</strong>Hall-effect current sensors and controller interface for closed-loop drive control.</figcaption></figure>
         <figure class="lab-fig"><a href="images/lab/machine-rotors.jpg" target="_blank" rel="noopener"><img src="images/lab/machine-rotors.jpg" alt="Machine rotors" loading="lazy"></a><figcaption><strong>Machine rotors</strong>Rotors, including DC machine armatures, used in teaching and machine research.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- COLLABORATION -->
-<section id="collaboration" class="panel">
-  <div class="wrap">
-    <div class="eyebrow">Collaboration</div>
-    <h2>Partners and collaborators</h2>
-    <div class="cols">
-      <ul class="list">
-        <li><strong>Academic</strong><span>Concordia University, Canada &middot; University of Leeds, United Kingdom (<a href="https://horizonsinstitute.leeds.ac.uk/collaborators/lesedi-lesedi/" target="_blank" rel="noopener">Horizons Institute collaborator profile</a>) &middot; German International University, Egypt &middot; Tshwane University of Technology, South Africa</span></li>
-        <li><strong>Industry and utilities</strong><span>ACTOM &middot; WEG &middot; Siemens &middot; South African electricity utilities</span></li>
-      </ul>
-      <ul class="list">
-        <li><strong>Funding</strong><span>National Research Foundation (NRF) &middot; GACP pump-priming grant</span></li>
-        <li><strong>Interested in collaborating?</strong><span>I welcome joint projects with industry, utilities and academic groups. Please <a href="#contact">get in touch</a>.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- STUDENTS / TEACHING -->
-<section id="students" class="panel">
-  <div class="wrap">
-    <div class="eyebrow">Teaching and Supervision</div>
-    <h2>Students and teaching</h2>
-    <div class="cols">
-      <div>
-        <h3 style="font-size:1.2rem;color:var(--navy)">Postgraduate supervision</h3>
-        <p class="intro">The AMPS Lab supervises MSc and PhD candidates across all five themes. A catalogue of around 40 MSc topics is maintained, each with a defined research design, so that new students can start with a clear question and method.</p>
-      </div>
-      <div>
-        <h3 style="font-size:1.2rem;color:var(--navy)">Teaching</h3>
-        <p class="intro"><strong>ELEN5016 Hybrid and Electric Vehicles</strong>: a postgraduate course covering electric drivetrains, traction machines, energy storage and vehicle-level design.</p>
-      </div>
-    </div>
-    <div class="callout">
-      <div>
-        <h3>Prospective MSc and PhD students</h3>
-        <p>Strong candidates in electrical machines, power electronics, energy storage or power systems are encouraged to apply.</p>
-      </div>
-      <a class="btn btn-primary" href="#contact">Enquire about a topic</a>
     </div>
   </div>
 </section>
@@ -593,6 +676,10 @@
       if(panel&&el!==panel){setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo(0,y)},30)}
       else{window.scrollTo(0,0)}
     }
+    document.querySelectorAll('.em-tab').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('.em-tab').forEach(function(x){x.classList.toggle('active',x===b)});
+      document.querySelectorAll('.em-pane').forEach(function(p){p.classList.toggle('active',p.id===b.dataset.em)});
+    })});
     window.addEventListener('hashchange',route); route();
   })();
 </script>
