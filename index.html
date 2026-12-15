@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://lmasisi.github.io/">
 <meta property="og:image" content="https://lmasisi.github.io/images/hybrid-vfm-exploded.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Lesedi Masisi","jobTitle":"Associate Professor","affiliation":{"@type":"CollegeOrUniversity","name":"University of the Witwatersrand"},"url":"https://lmasisi.github.io/","email":"mailto:Lesedi.Masisi@wits.ac.za","telephone":"+27 11 717 7212","sameAs":["https://scholar.google.com/citations?user=VCW4FnIAAAAJ","https://orcid.org/0000-0003-0697-9240","https://www.scopus.com/authid/detail.uri?authorId=26221846300","https://www.linkedin.com/in/masisi"],"knowsAbout":["Electric machine design","Variable flux machines","Power electronic drives","Transportation electrification","Power systems"]}
+{"@context":"https://schema.org","@type":"Person","name":"Lesedi Masisi","image":"https://lmasisi.github.io/images/profile.jpg","jobTitle":"Associate Professor","affiliation":{"@type":"CollegeOrUniversity","name":"University of the Witwatersrand"},"url":"https://lmasisi.github.io/","email":"mailto:Lesedi.Masisi@wits.ac.za","telephone":"+27 11 717 7212","sameAs":["https://scholar.google.com/citations?user=VCW4FnIAAAAJ","https://orcid.org/0000-0003-0697-9240","https://www.scopus.com/authid/detail.uri?authorId=26221846300","https://www.linkedin.com/in/masisi"],"knowsAbout":["Electric machine design","Variable flux machines","Power electronic drives","Transportation electrification","Power systems"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +46,10 @@
   /* Hero */
   .hero{background:var(--navy);color:#e9eef4;position:relative;overflow:hidden}
   .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .hero-id{display:flex;align-items:center;gap:22px;margin-bottom:.5em}
+  .hero-id h1{margin:0}
+  .portrait{width:128px;height:128px;border-radius:50%;object-fit:cover;flex-shrink:0;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  @media (max-width:600px){.portrait{width:96px;height:96px}.hero-id{gap:16px}}
   .hero h1{font-size:clamp(2.1rem,4.2vw,3.1rem);color:#fff;margin-bottom:.3em}
   .hero .role{font-size:1.05rem;color:#b9c7d6;margin-bottom:1.4em}
   .hero p.lead{font-size:1.12rem;color:#dbe3ec;max-width:620px}
@@ -177,7 +181,10 @@
 <div class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Prof. Lesedi Masisi</h1>
+      <div class="hero-id">
+        <img class="portrait" src="images/profile.jpg" alt="Prof. Lesedi Masisi" width="128" height="128">
+        <h1>Prof. Lesedi Masisi</h1>
+      </div>
       <div class="role">Associate Professor, School of Electrical and Information Engineering, University of the Witwatersrand, Johannesburg<br>Leader, Advanced Machines and Power Systems (AMPS) Lab</div>
       <p class="lead">My research advances the electric machines, power electronic drives and energy systems that underpin the electrification of transport and industry, with a particular focus on solutions that are affordable, robust and suited to African conditions.</p>
       <div class="badges">
