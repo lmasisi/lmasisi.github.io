@@ -402,7 +402,7 @@
       label(g, 'Indicative load-shedding threshold', F.X(29.5), F.Y(49.2) - 5, C.a, 'right'); }
     var rocof = dP / (2 * Hh) * f0, fss = f0 * (1 - dP / (D + 1 / R));
     return 'Initial RoCoF <b>' + rocof.toFixed(2) + ' Hz/s</b>, nadir <b>' + fn.toFixed(2) + ' Hz</b> at ' + (tn - 1).toFixed(1) +
-      ' s after the trip, settling frequency <b>' + fss.toFixed(2) + ' Hz</b>.' + (bess ? ' Battery response (up to 5% of system power within about 0.2 s) raises the nadir.' : '');
+      ' s after the trip, settling frequency <b>' + fss.toFixed(2) + ' Hz</b>.' + (bess ? ' Battery response (up to 5% of system power, reaching full output within about half a second) raises the nadir.' : '');
   }, false);
 
   /* ---------- Equal-area criterion ---------- */
