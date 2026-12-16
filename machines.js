@@ -11,8 +11,9 @@
 
   qa('.em-tab').forEach(function (b) {
     b.addEventListener('click', function () {
-      qa('.em-tab').forEach(function (x) { x.classList.toggle('active', x === b); });
-      qa('.em-pane').forEach(function (p) { p.classList.toggle('active', p.id === b.dataset.em); });
+      var sec = b.closest('section') || document;
+      qa('.em-tab', sec).forEach(function (x) { x.classList.toggle('active', x === b); });
+      qa('.em-pane', sec).forEach(function (p) { p.classList.toggle('active', p.id === b.dataset.em); });
       redrawVisible();
     });
   });
@@ -55,7 +56,7 @@
     if (opt.xl) g.fillText(opt.xl, x + w / 2, y + h + 26);
     if (opt.xt) opt.xt.forEach(function (t) { g.fillText(t[1], X(t[0]), y + h + 13); });
     if (opt.title) { g.fillStyle = C.navy; g.font = '600 12px Inter, sans-serif'; g.fillText(opt.title, x + w / 2, y - 8); g.font = '12px Inter, sans-serif'; }
-    if (opt.yl) { g.save(); g.translate(x - 30, y + h / 2); g.rotate(-Math.PI / 2); g.fillStyle = C.muted; g.fillText(opt.yl, 0, 0); g.restore(); }
+    if (opt.yl) { g.save(); g.translate(x - 44, y + h / 2); g.rotate(-Math.PI / 2); g.fillStyle = C.muted; g.fillText(opt.yl, 0, 0); g.restore(); }
     if (opt.yt) { g.textAlign = 'right'; opt.yt.forEach(function (t) { g.fillText(t[1], x - 5, Y(t[0]) + 4); }); }
     g.textAlign = 'left';
     return { X: X, Y: Y };
@@ -307,6 +308,197 @@
     var kind = lm === 0 ? 'synchronous reluctance machine' : sal <= 1.05 ? 'surface PM machine' : 'interior PM / PM-assisted SynRM';
     return 'Behaves as ' + (kind.charAt(0) === 'i' ? 'an' : 'a') + ' <b>' + kind + '</b>. MTPA angle β = <b>' + best.toFixed(1) + '&deg;</b>, peak torque <b>' + bv.toFixed(2) +
       ' pu</b>. Lowering &lambda;<sub>m</sub> mimics reducing the magnetisation state of a variable-flux machine.';
+  }, false);
+
+
+  /* ================= POWER SYSTEMS DEMOS ================= */
+
+  /* ---------- AC power and phasors ---------- */
+  Demo('ps-ac', function (w) { return w < 560 ? 470 : 300; }, function (g, W, H, d) {
+    var N = W < 560, phi = d.s.phi * Math.PI / 180, V = 1, I = 1;
+    var P = V * I * Math.cos(phi), Q = V * I * Math.sin(phi);
+    var pw = N ? W - 44 : W * 0.62, ph = N ? 250 : H - 62;
+    var F = frame(g, 34, 22, pw, ph, [0, 2], [-2.2, 2.2], { xl: 'Time (cycles)', title: 'v(t), i(t) and p(t)',
+      xt: [[0, '0'], [0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2']] });
+    var s2 = Math.SQRT2;
+    curve(g, function (t) { return s2 * V * Math.cos(2 * Math.PI * t); }, F, 0, 2, 300, C.navy, 2);
+    curve(g, function (t) { return s2 * I * Math.cos(2 * Math.PI * t - phi); }, F, 0, 2, 300, C.c, 2);
+    curve(g, function (t) { return 2 * V * I * Math.cos(2 * Math.PI * t) * Math.cos(2 * Math.PI * t - phi); }, F, 0, 2, 300, C.copper, 2.4);
+    g.setLineDash([5, 4]); g.strokeStyle = C.copper; g.lineWidth = 1.2; g.beginPath(); g.moveTo(F.X(0), F.Y(P)); g.lineTo(F.X(2), F.Y(P)); g.stroke(); g.setLineDash([]);
+    label(g, 'v', F.X(0.02) + 2, F.Y(1.5), C.navy); label(g, 'i', F.X(0.02) + 14, F.Y(1.5), C.c); label(g, 'p', F.X(0.02) + 24, F.Y(1.5), C.copper);
+    label(g, 'P (average)', F.X(0.03), F.Y(P) + 14, C.copper);
+    // power triangle
+    var bx = N ? 60 : 34 + pw + 50, by = N ? 22 + ph + 70 : 60, sz = N ? Math.min(110, W / 3) : Math.min(120, W - bx - 40);
+    var px0 = bx, py0 = by + sz * 0.6;
+    var pX = px0 + P * sz, qY = py0 - Q * sz;
+    g.fillStyle = 'rgba(181,101,43,.08)'; g.beginPath(); g.moveTo(px0, py0); g.lineTo(pX, py0); g.lineTo(pX, qY); g.closePath(); g.fill();
+    arrow(g, px0, py0, pX, py0, C.teal, 2.5); arrow(g, pX, py0, pX, qY, C.c, 2.5); arrow(g, px0, py0, pX, qY, C.copper, 2.5);
+    label(g, 'P', (px0 + pX) / 2, py0 + 16, C.teal, 'center'); label(g, 'Q', pX + 6, (py0 + qY) / 2 + 4, C.c); label(g, 'S', (px0 + pX) / 2 - 12, (py0 + qY) / 2 - 4, C.copper, 'right');
+    label(g, 'Power triangle', bx + sz / 2, by - 22, C.navy, 'center');
+    var kind = Math.abs(d.s.phi) < 1 ? 'unity power factor' : d.s.phi > 0 ? 'lagging (inductive load absorbs Q)' : 'leading (capacitive load supplies Q)';
+    return 'P = <b>' + P.toFixed(2) + ' pu</b>, Q = <b>' + Q.toFixed(2) + ' pu</b>, S = <b>1.00 pu</b>, power factor = <b>' + Math.cos(phi).toFixed(2) + '</b>, ' + kind + '.';
+  }, false);
+
+  /* ---------- Two-bus power transfer ---------- */
+  Demo('ps-2bus', function (w) { return w < 560 ? 470 : 300; }, function (g, W, H, d) {
+    var N = W < 560, V1 = d.s.v1, V2 = d.s.v2, dl = d.s.d * Math.PI / 180, X = d.s.x, R = d.s.rx * X;
+    // S12 = V1 * conj((V1 - V2)/Z)
+    var zr = R, zi = X, z2 = zr * zr + zi * zi;
+    function flow(Va, ta, Vb, tb) {
+      var dr = Va * Math.cos(ta) - Vb * Math.cos(tb), di = Va * Math.sin(ta) - Vb * Math.sin(tb);
+      var Ir = (dr * zr + di * zi) / z2, Ii = (di * zr - dr * zi) / z2;
+      var vr = Va * Math.cos(ta), vi = Va * Math.sin(ta);
+      return { P: vr * Ir + vi * Ii, Q: vi * Ir - vr * Ii };
+    }
+    var s1 = flow(V1, dl, V2, 0), s2 = flow(V2, 0, V1, dl);
+    var loss = s1.P + s2.P;
+    // bus diagram
+    var top = 30, bw = N ? W : W * 0.42, bx1 = 30, bx2 = bw - 30, yb = top + 50;
+    g.strokeStyle = C.navy; g.lineWidth = 5; g.beginPath(); g.moveTo(bx1, yb - 30); g.lineTo(bx1, yb + 30); g.moveTo(bx2, yb - 30); g.lineTo(bx2, yb + 30); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(bx1, yb); g.lineTo(bx2, yb); g.stroke();
+    g.fillStyle = '#fff'; g.strokeStyle = C.navy; g.fillRect((bx1 + bx2) / 2 - 34, yb - 10, 68, 20); g.strokeRect((bx1 + bx2) / 2 - 34, yb - 10, 68, 20);
+    label(g, 'R + jX', (bx1 + bx2) / 2, yb + 4, C.navy, 'center');
+    label(g, 'Bus 1  ' + V1.toFixed(2) + '∠' + d.s.d + '°', bx1, top - 6, C.navy);
+    label(g, 'Bus 2  ' + V2.toFixed(2) + '∠0°', bx2, top - 6, C.navy, 'right');
+    var dir = s1.P >= 0 ? 1 : -1, ax = (bx1 + bx2) / 2;
+    arrow(g, ax - dir * 50, yb + 34, ax + dir * 50, yb + 34, C.copper, 3);
+    label(g, 'P = ' + Math.abs(s1.P).toFixed(2) + ' pu', ax, yb + 56, C.copper, 'center');
+    label(g, 'Sending: P₁ = ' + s1.P.toFixed(2) + ', Q₁ = ' + s1.Q.toFixed(2), bx1, yb + 84, C.ink);
+    label(g, 'Receiving: P₂ = ' + (-s2.P).toFixed(2) + ', Q₂ = ' + (-s2.Q).toFixed(2), bx1, yb + 102, C.ink);
+    // P-delta curve
+    var px = N ? 46 : bw + 50, py = N ? 210 : 22, pw = W - px - (N ? 12 : 20), ph = N ? H - py - 48 : H - 70;
+    var ymax = 1.25 * V1 * V2 / Math.sqrt(z2) + 0.2;
+    var F = frame(g, px, py, pw, ph, [-30, 180], [-ymax * 0.4, ymax], { xl: 'Angle δ (degrees)', yl: 'P₁ (pu)', title: 'Sending-end power vs angle',
+      xt: [[0, '0'], [45, '45'], [90, '90'], [135, '135'], [180, '180']] });
+    curve(g, function (a) { return flow(V1, a * Math.PI / 180, V2, 0).P; }, F, -30, 180, 200, C.copper, 2.2);
+    g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(d.s.d), F.Y(s1.P), 5, 0, 2 * Math.PI); g.fill();
+    return 'Power sent <b>' + s1.P.toFixed(3) + ' pu</b>, received <b>' + (-s2.P).toFixed(3) + ' pu</b>, line loss <b>' + loss.toFixed(3) +
+      ' pu</b>. Reactive power at bus 1: <b>' + s1.Q.toFixed(3) + ' pu</b>. Raising V<sub>1</sub> above V<sub>2</sub> mainly increases reactive flow; raising &delta; mainly increases real flow.';
+  }, false);
+
+  /* ---------- Frequency response and inertia ---------- */
+  Demo('ps-freq', function (w) { return w < 560 ? 300 : 320; }, function (g, W, H, d) {
+    var Hh = d.s.h, R = d.s.r / 100, dP = d.s.dp / 100, Tg = d.s.tg, D = 1, f0 = 50, bess = d.s.bess;
+    var dt = 0.005, T = 30, n = Math.round(T / dt), df = 0, pm = 0, pb = 0, out = [], nad = 0, tn = 0;
+    for (var k = 0; k <= n; k++) {
+      var t = k * dt, load = t >= 1 ? dP : 0;
+      if (k % 10 === 0) out.push([t, f0 * (1 + df)]);
+      if (df < nad) { nad = df; tn = t; }
+      var dpm = (-df / R - pm) / Tg;
+      var pbt = bess ? Math.max(-0.05, Math.min(0.05, -df / 0.01)) : 0, dpb = (pbt - pb) / 0.15;
+      var ddf = (pm + pb - load - D * df) / (2 * Hh);
+      df += ddf * dt; pm += dpm * dt; pb += dpb * dt;
+    }
+    var fmin = Math.min(49, f0 * (1 + nad) - 0.1);
+    var F = frame(g, 72, 20, W - 92, H - 70, [0, 30], [fmin, 50.15], { xl: 'Time (s)', yl: 'Frequency (Hz)',
+      xt: [[0, '0'], [5, '5'], [10, '10'], [15, '15'], [20, '20'], [25, '25'], [30, '30']],
+      yt: [[50, '50.0'], [Math.round((50 + fmin) / 2 * 10) / 10, (Math.round((50 + fmin) / 2 * 10) / 10).toFixed(1)], [Math.ceil(fmin * 10) / 10, (Math.ceil(fmin * 10) / 10).toFixed(1)]] });
+    g.beginPath(); g.strokeStyle = C.copper; g.lineWidth = 2.4;
+    out.forEach(function (p, i) { if (i) g.lineTo(F.X(p[0]), F.Y(p[1])); else g.moveTo(F.X(p[0]), F.Y(p[1])); }); g.stroke();
+    var fn = f0 * (1 + nad);
+    g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(tn), F.Y(fn), 5, 0, 2 * Math.PI); g.fill();
+    label(g, 'Nadir ' + fn.toFixed(2) + ' Hz', F.X(tn) + 8, F.Y(fn) + 14, C.navy);
+    if (49.2 > fmin) { g.strokeStyle = C.a; g.setLineDash([5, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(F.X(0), F.Y(49.2)); g.lineTo(F.X(30), F.Y(49.2)); g.stroke(); g.setLineDash([]);
+      label(g, 'Indicative load-shedding threshold', F.X(29.5), F.Y(49.2) - 5, C.a, 'right'); }
+    var rocof = dP / (2 * Hh) * f0, fss = f0 * (1 - dP / (D + 1 / R));
+    return 'Initial RoCoF <b>' + rocof.toFixed(2) + ' Hz/s</b>, nadir <b>' + fn.toFixed(2) + ' Hz</b> at ' + (tn - 1).toFixed(1) +
+      ' s after the trip, settling frequency <b>' + fss.toFixed(2) + ' Hz</b>.' + (bess ? ' Battery response (up to 5% of system power within about 0.2 s) raises the nadir.' : '');
+  }, false);
+
+  /* ---------- Equal-area criterion ---------- */
+  Demo('ps-eac', function (w) { return w < 560 ? 300 : 320; }, function (g, W, H, d) {
+    var P1 = 2.0, P2 = d.s.k2 * P1, P3 = d.s.k3 * P1, Pm = d.s.pm, dc = d.s.dc * Math.PI / 180;
+    var F = frame(g, 56, 20, W - 76, H - 70, [0, 180], [0, 2.2], { xl: 'Rotor angle δ (degrees)', yl: 'Power (pu)',
+      xt: [[0, '0'], [30, '30'], [60, '60'], [90, '90'], [120, '120'], [150, '150'], [180, '180']], yt: [[0, '0'], [1, '1'], [2, '2']] });
+    var r = function (x) { return x * Math.PI / 180; }, dgv = function (x) { return x * 180 / Math.PI; };
+    if (Pm >= P3) {
+      curve(g, function (x) { return P1 * Math.sin(r(x)); }, F, 0, 180, 180, C.navy, 2);
+      curve(g, function (x) { return P3 * Math.sin(r(x)); }, F, 0, 180, 180, C.teal, 2);
+      return '<span style="color:#c0392b">Mechanical power exceeds the post-fault transfer limit: no stable operating point exists after the fault.</span>';
+    }
+    var d0 = Math.asin(Math.min(1, Pm / P1)), dm = Math.PI - Math.asin(Pm / P3);
+    // shaded areas
+    var shade = function (a, b, top, bot, col) { g.fillStyle = col; g.beginPath(); var nn = 80, i, x;
+      for (i = 0; i <= nn; i++) { x = a + (b - a) * i / nn; var y = top(x); if (i) g.lineTo(F.X(dgv(x)), F.Y(y)); else g.moveTo(F.X(dgv(x)), F.Y(y)); }
+      for (i = nn; i >= 0; i--) { x = a + (b - a) * i / nn; g.lineTo(F.X(dgv(x)), F.Y(bot(x))); } g.closePath(); g.fill(); };
+    var dcc = Math.max(d0, Math.min(dc, dm));
+    shade(d0, dcc, function () { return Pm; }, function (x) { return P2 * Math.sin(x); }, 'rgba(192,57,43,.25)');
+    shade(dcc, dm, function (x) { return P3 * Math.sin(x); }, function () { return Pm; }, 'rgba(29,111,120,.25)');
+    curve(g, function (x) { return P1 * Math.sin(r(x)); }, F, 0, 180, 180, C.navy, 2);
+    curve(g, function (x) { return P2 * Math.sin(r(x)); }, F, 0, 180, 180, C.a, 2, [5, 4]);
+    curve(g, function (x) { return P3 * Math.sin(r(x)); }, F, 0, 180, 180, C.teal, 2);
+    g.strokeStyle = C.copper; g.lineWidth = 2; g.beginPath(); g.moveTo(F.X(0), F.Y(Pm)); g.lineTo(F.X(180), F.Y(Pm)); g.stroke();
+    g.strokeStyle = C.ink; g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); g.moveTo(F.X(dgv(dcc)), F.Y(0)); g.lineTo(F.X(dgv(dcc)), F.Y(2.1)); g.stroke(); g.setLineDash([]);
+    var lx = W < 560 ? 64 : W - 190;
+    label(g, '— Pre-fault', lx, 36, C.navy); label(g, '- - During fault', lx, 52, C.a); label(g, '— Post-fault', lx, 68, C.teal); label(g, '— Pm', lx, 84, C.copper);
+    var A1 = Pm * (dcc - d0) + P2 * (Math.cos(dcc) - Math.cos(d0));
+    var A2 = P3 * (Math.cos(dcc) - Math.cos(dm)) - Pm * (dm - dcc);
+    var cc = (Pm * (dm - d0) + P3 * Math.cos(dm) - P2 * Math.cos(d0)) / (P3 - P2);
+    var dcr = cc >= -1 && cc <= 1 ? dgv(Math.acos(cc)) : NaN;
+    var stable = A2 >= A1;
+    return 'Initial angle <b>' + dgv(d0).toFixed(1) + '&deg;</b>; accelerating area <b>' + A1.toFixed(3) + '</b>, available decelerating area <b>' +
+      A2.toFixed(3) + '</b>: <b style="color:' + (stable ? '#1d6f78' : '#c0392b') + '">' + (stable ? 'stable' : 'loses synchronism') + '</b>. ' +
+      (isNaN(dcr) ? '' : 'Critical clearing angle &asymp; <b>' + dcr.toFixed(1) + '&deg;</b>.');
+  }, false);
+
+  /* ---------- LV feeder voltage rise ---------- */
+  Demo('ps-volt', function (w) { return w < 560 ? 300 : 320; }, function (g, W, H, d) {
+    var n = 10, Vn = 230, V0 = 1.03, Rs = 0.012, Xs = 0.004;
+    var pnet = (d.s.pv - d.s.ld - d.s.bs) * 1000;                  // W exported per house
+    var q = d.s.vv && d.s.pv > 0 ? -Math.max(0, d.s.pv * 1000) * Math.tan(Math.acos(0.9)) : 0; // var absorbed per house
+    var V = [V0], vv = V0 * Vn;
+    for (var k = 1; k <= n; k++) {
+      var Pthr = pnet * (n - k + 1), Qthr = q * (n - k + 1);
+      vv += (Rs * Pthr + Xs * Qthr) / vv; V.push(vv / Vn);
+    }
+    var vmax = Math.max.apply(null, V), vmin = Math.min.apply(null, V);
+    var lo = Math.min(0.9, vmin - 0.02), hi = Math.max(1.13, vmax + 0.02);
+    var F = frame(g, 66, 22, W - 88, H - 72, [0, n], [lo, hi], { xl: 'House number (0 = transformer)', yl: 'Voltage (pu)',
+      xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']], yt: [[0.9, '0.90'], [1, '1.00'], [1.1, '1.10']] });
+    g.fillStyle = 'rgba(192,57,43,.08)'; g.fillRect(F.X(0), F.Y(hi), F.X(n) - F.X(0), F.Y(1.1) - F.Y(hi));
+    g.strokeStyle = C.a; g.setLineDash([5, 4]); g.lineWidth = 1;
+    [1.1, 0.9].forEach(function (y) { if (y >= lo) { g.beginPath(); g.moveTo(F.X(0), F.Y(y)); g.lineTo(F.X(n), F.Y(y)); g.stroke(); } });
+    g.setLineDash([]); label(g, 'Upper limit +10%', F.X(n) - 4, F.Y(1.1) - 6, C.a, 'right');
+    g.beginPath(); g.strokeStyle = C.copper; g.lineWidth = 2.6;
+    V.forEach(function (v, i) { if (i) g.lineTo(F.X(i), F.Y(v)); else g.moveTo(F.X(i), F.Y(v)); }); g.stroke();
+    V.forEach(function (v, i) { g.fillStyle = v > 1.1 || v < 0.9 ? C.a : C.navy; g.beginPath(); g.arc(F.X(i), F.Y(v), i ? 4 : 5, 0, 2 * Math.PI); g.fill(); });
+    var ok = vmax <= 1.1 && vmin >= 0.9;
+    return 'Net export per house <b>' + (pnet / 1000).toFixed(2) + ' kW</b>' + (q ? ', reactive absorption ' + (-q / 1000).toFixed(2) + ' kvar' : '') +
+      '. Far-end voltage <b>' + V[n].toFixed(3) + ' pu (' + (V[n] * Vn).toFixed(0) + ' V)</b>: <b style="color:' + (ok ? '#1d6f78' : '#c0392b') + '">' +
+      (ok ? 'within limits' : 'limit exceeded') + '</b>. Illustrative feeder: R = 12 m&Omega; and X = 4 m&Omega; per section, source 1.03 pu.';
+  }, false);
+
+  /* ---------- Harmonics ---------- */
+  Demo('ps-harm', function (w) { return w < 560 ? 440 : 300; }, function (g, W, H, d) {
+    var N = W < 560, wv = d.state.w || 'sq', nmax = Math.round(d.s.n);
+    var coef = function (h) {        // amplitude of sine/cosine term relative to fundamental, and phase type
+      if (wv === 'sq') return h % 2 ? 1 / h : 0;
+      if (wv === 'tri') return h % 2 ? ((h - 1) / 2 % 2 ? -1 : 1) / (h * h) : 0;
+      if (wv === 'saw') return (h % 2 ? 1 : -1) / h;
+      return (h === 1 || h % 6 === 1 || h % 6 === 5) ? ((h % 12 === 5 || h % 12 === 7) ? -1 : 1) / h : 0; // 6-pulse: 6k+/-1, alternating sign pairs
+    };
+    var ideal = function (x) { var p = ((x % 1) + 1) % 1;
+      if (wv === 'sq') return p < 0.5 ? Math.PI / 4 : -Math.PI / 4;
+      if (wv === 'tri') { var tt = p < 0.25 ? p * 4 : p < 0.75 ? 2 - p * 4 : p * 4 - 4; return tt * Math.PI * Math.PI / 8; }
+      if (wv === 'saw') { var s = p < 0.5 ? p : p - 1; return s * Math.PI; }
+      var a = p * 360; // 120-degree conduction blocks centred on 90 and 270
+      return (a > 30 && a < 150) ? Math.PI / (2 * Math.sqrt(3)) : (a > 210 && a < 330) ? -Math.PI / (2 * Math.sqrt(3)) : 0; };
+    var sum = function (x) { var s = 0; for (var h = 1; h <= nmax; h++) { var c = coef(h); if (c) s += c * Math.sin(2 * Math.PI * h * x); } return s; };
+    var pw = N ? W - 44 : W * 0.6, ph = N ? 210 : H - 62;
+    var F = frame(g, 34, 22, pw, ph, [0, 2], [-1.25, 1.25], { xl: 'Time (cycles)', title: 'Waveform and Fourier reconstruction', xt: [[0, '0'], [1, '1'], [2, '2']] });
+    curve(g, ideal, F, 0, 2, 800, C.muted, 1.5, [4, 3]);
+    curve(g, sum, F, 0, 2, 800, C.copper, 2.2);
+    var sx = N ? 34 : 34 + pw + 46, sy = N ? 22 + ph + 70 : 22, sw = N ? W - 44 : W - sx - 14, sh = N ? H - sy - 48 : H - 62;
+    var hmaxPlot = Math.max(15, Math.min(49, nmax));
+    var F2 = frame(g, sx, sy, sw, sh, [0, hmaxPlot + 1], [0, 1.05], { xl: 'Harmonic order', title: 'Spectrum (relative to fundamental)',
+      xt: [[1, '1'], [5, '5'], [7, '7'], [11, '11'], [13, '13']].filter(function (t) { return t[0] <= hmaxPlot; }) });
+    var thd2 = 0, bwid = Math.max(2, sw / (hmaxPlot + 2) * 0.6);
+    for (var h = 1; h <= hmaxPlot; h++) { var c = Math.abs(coef(h)); if (!c) continue;
+      if (h > 1 && h <= nmax) thd2 += c * c;
+      g.fillStyle = h <= nmax ? (h === 1 ? C.navy : C.copper) : '#d8d3ca';
+      g.fillRect(F2.X(h) - bwid / 2, F2.Y(c), bwid, F2.Y(0) - F2.Y(c)); }
+    return 'Harmonics included up to order <b>' + nmax + '</b>. THD of the reconstruction <b>' + (100 * Math.sqrt(thd2)).toFixed(1) + '%</b>.' +
+      (wv === 'rect' ? ' Only orders 6k&plusmn;1 appear: triplen and even harmonics cancel in a six-pulse rectifier.' : '');
   }, false);
 
   redrawVisible();

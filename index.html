@@ -196,6 +196,11 @@
   .dsl span{min-width:34px;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
   .demo-out{margin-top:10px;font-size:.88rem;color:var(--ink-soft);background:var(--bg);border-radius:6px;padding:9px 12px}
   @media (max-width:900px){.em-layout{grid-template-columns:1fr}.em-sidenav{position:static;flex-direction:row;flex-wrap:wrap;border-left:none;gap:4px}.em-sn{border:1px solid var(--line);border-radius:6px;margin:0}.em-sn.on{border-color:var(--copper)}}
+  .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 30px;margin:20px 0}
+  .pp-grid h4{color:var(--navy);margin-bottom:.4em}
+  .pp{display:block;padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .pp-note{font-size:.85rem;color:var(--muted)}
+  @media (max-width:720px){.pp-grid{grid-template-columns:1fr}}
   /* Mobile refinements */
   @media (max-width:720px){
     body{font-size:15.5px}
@@ -284,6 +289,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#areas">Research Areas</a></li>
         <li><a href="#machines">Electrical Machines</a></li>
+        <li><a href="#power">Power Systems</a></li>
         <li><a href="#facilities">Facilities</a></li>
         <li><a href="#publications">Publications</a></li>
       </ul>
@@ -708,6 +714,86 @@
   </div>
 </section>
 
+<!-- POWER SYSTEMS -->
+<section id="power" class="panel">
+  <div class="wrap">
+    <div class="eyebrow">Power Systems</div>
+    <h2>Power systems: notes and simulations</h2>
+    <p class="intro">Concise notes on power system fundamentals, power flow, stability, distribution and power quality, with interactive simulations linked to research in the AMPS Lab on battery storage, low-inertia grids and grid integration.</p>
+    <div class="em-tabs" role="tablist"><button class="em-tab active" data-em="ps-fund" role="tab">Fundamentals</button><button class="em-tab" data-em="ps-flow" role="tab">Power Flow</button><button class="em-tab" data-em="ps-stab" role="tab">Stability</button><button class="em-tab" data-em="ps-dist" role="tab">Distribution and Protection</button><button class="em-tab" data-em="ps-pq" role="tab">Power Quality</button><button class="em-tab" data-em="ps-labs" role="tab">Further Labs</button></div>
+    <div class="em-pane active" id="ps-fund"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="p-ac">AC power and phasors <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-pu">Per-unit system</button><button class="em-sn" data-sub="p-3ph">Three-phase systems</button></nav><div class="em-body"><div class="em-sub on" id="p-ac"><h2 class="em-h">AC power and phasors <span class="dtag">Demo</span></h2>
+<h3>Instantaneous and average power</h3>
+<p>With \(v = \sqrt2 V\cos\omega t\) and \(i = \sqrt2 I\cos(\omega t - \varphi)\), the instantaneous power oscillates at twice the supply frequency about an average value. The average is the real power; the amplitude of the part that flows back and forth is the reactive power.</p>
+<p class="eq">\[ P = VI\cos\varphi, \qquad Q = VI\sin\varphi, \qquad S = VI = \sqrt{P^2+Q^2} \]</p>
+<p>A lagging current (inductive load) absorbs reactive power; a leading current (capacitive load) supplies it. Move the phase angle to see the waveforms, the power triangle and the power factor.</p>
+<div class="demo" id="ps-ac"><div class="demo-ctrl"><label class="dsl">Phase angle &phi; <input type="range" data-s="phi" min="-90" max="90" step="1" value="30"><span data-o="phi"></span>&deg;</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-pu"><h2 class="em-h">Per-unit system</h2>
+<h3>Why per unit</h3>
+<p>Expressing quantities as fractions of chosen base values removes transformer turns ratios from network calculations and lets equipment of very different sizes be compared directly.</p>
+<p class="eq">\[ Z_{base} = \frac{V_{base}^2}{S_{base}}, \qquad x_{pu} = \frac{x_{actual}}{x_{base}}, \qquad Z_{pu,new} = Z_{pu,old}\frac{S_{new}}{S_{old}}\left(\frac{V_{old}}{V_{new}}\right)^2 \]</p>
+<p>One power base is chosen for the whole system, and the voltage base changes across each transformer in proportion to its turns ratio. Machine and transformer impedances then fall in narrow, familiar ranges.</p></div><div class="em-sub" id="p-3ph"><h2 class="em-h">Three-phase systems</h2>
+<h3>Balanced operation</h3>
+<p>Three equal voltages displaced by 120&deg; deliver constant total instantaneous power and need less conductor material than single-phase supply of the same power. A balanced system can be analysed through a single-phase equivalent.</p>
+<h3>Unbalance and symmetrical components</h3>
+<p>Any unbalanced set of three phasors can be resolved into positive-, negative- and zero-sequence sets. Each sequence network is analysed separately, which is the basis of unsymmetrical fault calculation.</p>
+<p class="eq">\[ \begin{bmatrix} V_0\\ V_1\\ V_2 \end{bmatrix} = \frac13\begin{bmatrix} 1&1&1\\ 1&a&a^2\\ 1&a^2&a \end{bmatrix}\begin{bmatrix} V_a\\ V_b\\ V_c \end{bmatrix}, \qquad a = 1\angle120^\circ \]</p></div></div></div></div><div class="em-pane" id="ps-flow"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="p-2bus">Two-bus power transfer <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-pf">Network power flow</button></nav><div class="em-body"><div class="em-sub on" id="p-2bus"><h2 class="em-h">Two-bus power transfer <span class="dtag">Demo</span></h2>
+<h3>Power across a line</h3>
+<p>For a line of reactance \(X\) joining buses at voltages \(V_1\angle\delta\) and \(V_2\angle0\), and neglecting resistance:</p>
+<p class="eq">\[ P = \frac{V_1V_2}{X}\sin\delta, \qquad Q_1 = \frac{V_1^2 - V_1V_2\cos\delta}{X} \]</p>
+<p>Real power follows the angle difference; reactive power follows the voltage magnitude difference. This decoupling underlies frequency control (P&ndash;f) and voltage control (Q&ndash;V). On distribution feeders, where resistance is comparable to reactance, real power also changes voltage.</p>
+<p>Vary the voltages, angle, reactance and R/X ratio to see the power at each end and the losses.</p>
+<div class="demo" id="ps-2bus"><div class="demo-ctrl"><label class="dsl">V<sub>1</sub> <input type="range" data-s="v1" min="0.9" max="1.1" step="0.01" value="1.02"><span data-o="v1"></span> pu</label><label class="dsl">V<sub>2</sub> <input type="range" data-s="v2" min="0.9" max="1.1" step="0.01" value="1"><span data-o="v2"></span> pu</label><label class="dsl">Angle &delta; <input type="range" data-s="d" min="-30" max="90" step="1" value="20"><span data-o="d"></span>&deg;</label><label class="dsl">X <input type="range" data-s="x" min="0.1" max="0.8" step="0.05" value="0.4"><span data-o="x"></span> pu</label><label class="dsl">R/X <input type="range" data-s="rx" min="0" max="1.5" step="0.05" value="0.1"><span data-o="rx"></span></label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-pf"><h2 class="em-h">Network power flow</h2>
+<h3>The power flow problem</h3>
+<p>Power flow finds every bus voltage magnitude and angle for given loads and generation. Buses are classed as slack (fixed V and angle), PV (generator: fixed P and V) and PQ (load: fixed P and Q). The bus injections are non-linear in the voltages:</p>
+<p class="eq">\[ P_i = \sum_k |V_i||V_k|\left(G_{ik}\cos\theta_{ik} + B_{ik}\sin\theta_{ik}\right), \qquad Q_i = \sum_k |V_i||V_k|\left(G_{ik}\sin\theta_{ik} - B_{ik}\cos\theta_{ik}\right) \]</p>
+<h3>Solution methods</h3>
+<p>Newton&ndash;Raphson linearises these equations through the Jacobian and converges quadratically, usually in a few iterations. The DC power flow approximation (flat voltages, small angles, no resistance) gives fast linear estimates used in market and contingency studies. Tools such as DIgSILENT PowerFactory and PSS/E solve large networks this way.</p></div></div></div></div><div class="em-pane" id="ps-stab"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="p-freq">Frequency response and inertia <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-tr">Transient stability <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-vs">Voltage stability</button></nav><div class="em-body"><div class="em-sub on" id="p-freq"><h2 class="em-h">Frequency response and inertia <span class="dtag">Demo</span></h2>
+<h3>The first seconds after a generator trip</h3>
+<p>When generation is lost, the energy stored in rotating machines supplies the deficit, and frequency falls at a rate set by system inertia. Governors then raise output in proportion to the frequency error (droop), arresting the fall and settling at a new steady frequency.</p>
+<p class="eq">\[ 2H\frac{d\,\Delta f}{dt} = \Delta P_m - \Delta P_L - D\,\Delta f, \qquad \text{RoCoF}_0 = -\frac{\Delta P_L}{2H}f_0, \qquad \Delta f_{ss} = -\frac{\Delta P_L}{D + 1/R} \]</p>
+<p>As inverter-based generation displaces synchronous machines, inertia falls, the rate of change of frequency rises and the nadir deepens. Fast frequency response from batteries can compensate. Reduce the inertia, slow the governor, or switch on battery response to see the effect.</p>
+<div class="demo" id="ps-freq"><div class="demo-ctrl"><label class="dsl">Inertia H <input type="range" data-s="h" min="1" max="10" step="0.5" value="5"><span data-o="h"></span> s</label><label class="dsl">Droop R <input type="range" data-s="r" min="3" max="10" step="0.5" value="5"><span data-o="r"></span> %</label><label class="dsl">Lost generation <input type="range" data-s="dp" min="2" max="20" step="1" value="8"><span data-o="dp"></span> %</label><label class="dsl">Governor lag <input type="range" data-s="tg" min="0.5" max="10" step="0.5" value="4"><span data-o="tg"></span> s</label><label class="dsl"><input type="checkbox" data-c="bess"> Battery fast response</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-tr"><h2 class="em-h">Transient stability <span class="dtag">Demo</span></h2>
+<h3>Equal-area criterion</h3>
+<p>During a fault the electrical power a generator can export drops, while mechanical power is unchanged, so the rotor accelerates. After the fault is cleared, the generator decelerates. It stays in synchronism if the decelerating area available up to \(\delta_{max}\) is at least the accelerating area gained during the fault.</p>
+<p class="eq">\[ \int_{\delta_0}^{\delta_c}(P_m - P_{e,fault})\,d\delta \;\le\; \int_{\delta_c}^{\delta_{max}}(P_{e,post} - P_m)\,d\delta \]</p>
+<p>The critical clearing angle is the largest \(\delta_c\) for which the two areas are equal; protection must clear the fault before the rotor reaches it. Adjust the loading, fault severity, post-fault network and clearing angle.</p>
+<div class="demo" id="ps-eac"><div class="demo-ctrl"><label class="dsl">Mechanical power <input type="range" data-s="pm" min="0.3" max="1.6" step="0.05" value="1"><span data-o="pm"></span> pu</label><label class="dsl">Fault: remaining transfer <input type="range" data-s="k2" min="0" max="0.7" step="0.05" value="0.2"><span data-o="k2"></span></label><label class="dsl">Post-fault transfer <input type="range" data-s="k3" min="0.4" max="1" step="0.05" value="0.8"><span data-o="k3"></span></label><label class="dsl">Clearing angle &delta;<sub>c</sub> <input type="range" data-s="dc" min="30" max="150" step="1" value="70"><span data-o="dc"></span>&deg;</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-vs"><h2 class="em-h">Voltage stability</h2>
+<h3>Loadability</h3>
+<p>As load on a weak network grows, the receiving-end voltage falls slowly at first and then rapidly, until a maximum transferable power is reached at the "nose" of the P&ndash;V curve. Beyond it there is no steady solution, and voltage collapses. Reactive support near the load, on-load tap changers and load shedding all shift this limit.</p>
+<h3>Weak grids</h3>
+<p>The short-circuit ratio at a connection point measures grid strength. Inverter-based plant on low short-circuit ratio connections needs careful voltage and converter control to remain stable.</p></div></div></div></div><div class="em-pane" id="ps-dist"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="p-volt">Voltage rise with rooftop PV <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-vc">Reactive power and voltage control</button><button class="em-sn" data-sub="p-fault">Faults and protection</button></nav><div class="em-body"><div class="em-sub on" id="p-volt"><h2 class="em-h">Voltage rise with rooftop PV <span class="dtag">Demo</span></h2>
+<h3>Reverse power flow on LV feeders</h3>
+<p>On a low-voltage feeder the voltage change along each section is approximately</p>
+<p class="eq">\[ \Delta V \approx \frac{R\,P + X\,Q}{V} \]</p>
+<p>When rooftop PV exports more than local load, power flows back towards the transformer and voltage rises along the feeder, worst at the far end. Because LV cables have a high R/X ratio, reactive absorption by inverters helps only moderately, whereas absorbing real power with batteries acts directly on the dominant \(RP\) term. This is the basis of using battery storage as a voltage-regulation service.</p>
+<p>The model is a 230 V feeder with ten houses. Change the PV export, household load, battery charging and inverter reactive power to keep the voltage within the +10% limit.</p>
+<div class="demo" id="ps-volt"><div class="demo-ctrl"><label class="dsl">PV per house <input type="range" data-s="pv" min="0" max="8" step="0.5" value="5"><span data-o="pv"></span> kW</label><label class="dsl">Load per house <input type="range" data-s="ld" min="0" max="3" step="0.25" value="0.5"><span data-o="ld"></span> kW</label><label class="dsl">Battery charging per house <input type="range" data-s="bs" min="0" max="5" step="0.25" value="0"><span data-o="bs"></span> kW</label><label class="dsl"><input type="checkbox" data-c="vv"> Inverter reactive absorption (pf 0.9)</label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-vc"><h2 class="em-h">Reactive power and voltage control</h2>
+<h3>Control devices</h3>
+<ul class="em-list"><li><strong>Generators and synchronous condensers</strong>: excitation control of reactive output.</li><li><strong>On-load tap changers</strong>: step the transformer ratio to hold a target voltage.</li><li><strong>Capacitor banks and reactors</strong>: switched reactive compensation.</li><li><strong>SVCs and STATCOMs</strong>: fast, continuously variable reactive power.</li><li><strong>Inverters</strong>: volt-var and volt-watt functions in PV and battery inverters.</li></ul></div><div class="em-sub" id="p-fault"><h2 class="em-h">Faults and protection</h2>
+<h3>Fault types</h3>
+<p>Three-phase faults are balanced and usually the most severe; single line-to-ground faults are the most common. Unsymmetrical faults are calculated by connecting the positive-, negative- and zero-sequence networks at the fault point.</p>
+<p class="eq">\[ I_f^{(3\phi)} = \frac{V_f}{Z_1}, \qquad I_f^{(1\phi-g)} = \frac{3V_f}{Z_1 + Z_2 + Z_0} \]</p>
+<h3>Protection coordination</h3>
+<p>Overcurrent relays are graded so that the device nearest the fault operates first, with upstream devices as time-delayed backup. Transmission lines use distance protection with zones of reach and delay. Automated analysis of relay and fault-recorder data can speed post-event investigation.</p></div></div></div></div><div class="em-pane" id="ps-pq"><div class="em-layout"><nav class="em-sidenav"><button class="em-sn on" data-sub="p-harm">Harmonics <span class="dtag">Demo</span></button><button class="em-sn" data-sub="p-pqe">Effects and mitigation</button></nav><div class="em-body"><div class="em-sub on" id="p-harm"><h2 class="em-h">Harmonics <span class="dtag">Demo</span></h2>
+<h3>Fourier series</h3>
+<p>Any periodic waveform is a sum of sinusoids at integer multiples of the fundamental. Power-electronic loads such as rectifiers, drives and data-centre power supplies draw non-sinusoidal currents, injecting harmonics into the network.</p>
+<p class="eq">\[ \text{THD} = \frac{\sqrt{\sum_{h\ge2} I_h^2}}{I_1} \]</p>
+<p>A six-pulse rectifier draws characteristic harmonics of order \(6k\pm1\) (5th, 7th, 11th, 13th and so on). Choose a waveform and the number of harmonics to see the reconstruction and spectrum.</p>
+<div class="demo" id="ps-harm"><div class="demo-ctrl"><button class="dbtn on" data-g="w" data-v="sq">Square</button><button class="dbtn" data-g="w" data-v="tri">Triangle</button><button class="dbtn" data-g="w" data-v="saw">Sawtooth</button><button class="dbtn" data-g="w" data-v="rect">6-pulse rectifier current</button><label class="dsl">Highest harmonic <input type="range" data-s="n" min="1" max="49" step="2" value="15"><span data-o="n"></span></label></div><canvas></canvas><div class="demo-out"></div></div></div><div class="em-sub" id="p-pqe"><h2 class="em-h">Effects and mitigation</h2>
+<h3>Effects</h3>
+<p>Harmonic currents overheat transformers, cables and neutral conductors (triplen harmonics add in the neutral), cause capacitor resonance, and disturb sensitive equipment.</p>
+<h3>Mitigation</h3>
+<p>Options include multi-pulse rectifiers, passive tuned filters, active filters and active-front-end converters. Grid codes such as NRS 048 in South Africa and IEEE 519 set limits on voltage and current distortion.</p></div></div></div></div><div class="em-pane" id="ps-labs"><div class="em-body"><div class="em-sub on" id="p-labs"><h2 class="em-h">Further interactive labs</h2>
+<p>PhasorPlay offers a large free collection of interactive power system labs. These are recommended for further exploration of the topics above:</p>
+<div class="pp-grid">
+<div><h4>Fundamentals</h4><a class="pp" href="https://phasorplay.com/m/ac-power-phasors" target="_blank" rel="noopener">AC Power and Phasors &#8599;</a><a class="pp" href="https://phasorplay.com/m/symmetrical-components" target="_blank" rel="noopener">Symmetrical Components &#8599;</a><a class="pp" href="https://phasorplay.com/m/per-unit" target="_blank" rel="noopener">Per-Unit and the Transformer Model &#8599;</a><a class="pp" href="https://phasorplay.com/m/two-bus-transfer" target="_blank" rel="noopener">Two-Bus Power Transfer &#8599;</a><a class="pp" href="https://phasorplay.com/m/ac-power-flow" target="_blank" rel="noopener">AC Power Flow (Newton&ndash;Raphson) &#8599;</a></div>
+<div><h4>Stability</h4><a class="pp" href="https://phasorplay.com/m/frequency-response" target="_blank" rel="noopener">Frequency Response and Inertia &#8599;</a><a class="pp" href="https://phasorplay.com/m/transient-stability" target="_blank" rel="noopener">Transient Stability &#8599;</a><a class="pp" href="https://phasorplay.com/m/voltage-stability" target="_blank" rel="noopener">Voltage Stability &#8599;</a><a class="pp" href="https://phasorplay.com/m/converter-stability" target="_blank" rel="noopener">Converter-Driven Stability &#8599;</a></div>
+<div><h4>Distribution and protection</h4><a class="pp" href="https://phasorplay.com/m/hosting-capacity" target="_blank" rel="noopener">Distribution Hosting Capacity &#8599;</a><a class="pp" href="https://phasorplay.com/m/voltage-control" target="_blank" rel="noopener">Reactive Power and Voltage Control &#8599;</a><a class="pp" href="https://phasorplay.com/m/microgrid" target="_blank" rel="noopener">Microgrids and Islanding &#8599;</a><a class="pp" href="https://phasorplay.com/m/fault-protection" target="_blank" rel="noopener">Faults and Protection Coordination &#8599;</a></div>
+<div><h4>Power electronics and quality</h4><a class="pp" href="https://phasorplay.com/m/pwm-inverter" target="_blank" rel="noopener">PWM &#8599;</a><a class="pp" href="https://phasorplay.com/m/inside-the-pll" target="_blank" rel="noopener">Inside the PLL &#8599;</a><a class="pp" href="https://phasorplay.com/m/harmonics" target="_blank" rel="noopener">Harmonics and Power Quality &#8599;</a><a class="pp" href="https://phasorplay.com/m/bess-stacking" target="_blank" rel="noopener">Battery Arbitrage and Revenue Stacking &#8599;</a></div>
+</div>
+<p class="pp-note">PhasorPlay is an independent site; its labs open in a new tab.</p></div></div></div>
+  </div>
+</section>
+
 <!-- FACILITIES -->
 <section id="facilities" class="panel">
   <div class="wrap">
@@ -834,6 +920,6 @@
     window.addEventListener('hashchange',route); route();
   })();
 </script>
-<script src="machines.js?v=4" defer></script>
+<script src="machines.js?v=6" defer></script>
 </body>
 </html>
