@@ -501,6 +501,72 @@
       (wv === 'rect' ? ' Only orders 6k&plusmn;1 appear: triplen and even harmonics cancel in a six-pulse rectifier.' : '');
   }, false);
 
+
+  /* ---------- Series compensation and SSR ---------- */
+  Demo('ps-ssr', function (w) { return w < 560 ? 440 : 400; }, function (g, W, H, d) {
+    var f0 = parseInt(d.state.f0 || '50', 10), k = d.s.k / 100, XL = d.s.xl, Xgr = d.s.xg, sc = d.s.sc;
+    var Xg = 0.2, Xt = 0.1, Xsc = 0.25;
+    var Xrec = sc ? Xgr * Xsc / (Xgr + Xsc) : Xgr, XS = Xg + Xt + XL + Xrec, Xc = k * XL;
+    var fer = Xc > 0 ? f0 * Math.sqrt(Xc / XS) : 0, fr = Xc > 0 ? f0 - fer : NaN;
+    var modes = f0 === 60 ? [15.71, 20.21, 25.55, 32.28] : [13.1, 16.8, 21.3, 26.9];
+    var top = 24, ph = H - 166;
+    var F = frame(g, 62, top, W - 84, ph, [0, 1.3 * f0], [-2, 2], { xl: 'Frequency (Hz)', yl: 'Net reactance X(f) (pu)', title: 'Net series reactance seen from the generator',
+      xt: [[0, '0'], [Math.round(f0 / 4), String(Math.round(f0 / 4))], [f0 / 2, String(f0 / 2)], [Math.round(3 * f0 / 4), String(Math.round(3 * f0 / 4))], [f0, String(f0)]], yt: [[-2, '-2'], [0, '0'], [2, '2']] });
+    g.save(); g.beginPath(); g.rect(62, top, W - 84, ph); g.clip();
+    curve(g, function (f) { return (f / f0) * XS - (f0 / Math.max(f, 0.3)) * Xc; }, F, 0.3, 1.3 * f0, 400, C.copper, 2.4);
+    g.restore();
+    g.strokeStyle = C.teal; g.setLineDash([4, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(F.X(f0), top); g.lineTo(F.X(f0), top + ph); g.stroke(); g.setLineDash([]);
+    label(g, 'f₀', F.X(f0) + 4, top + 14, C.teal);
+    if (Xc > 0) { g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(fer), F.Y(0), 5, 0, 2 * Math.PI); g.fill(); label(g, 'fₑᵣ = ' + fer.toFixed(1) + ' Hz', F.X(fer) + 8, F.Y(0) - 8, C.navy); }
+    // rotor-frame bar
+    var by = top + ph + 80, bx0 = 62, bx1 = W - 22, BX = function (f) { return bx0 + f / f0 * (bx1 - bx0); };
+    label(g, 'Rotor frame: complementary frequency fᵣ = f₀ − fₑᵣ against shaft torsional modes', bx0, by - 22, C.navy);
+    g.strokeStyle = C.grid; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx0, by); g.lineTo(bx1, by); g.stroke(); g.lineCap = 'butt';
+    var risk = null;
+    modes.forEach(function (m) {
+      var near = !isNaN(fr) && Math.abs(fr - m) < 1.5; if (near) risk = m;
+      g.fillStyle = near ? 'rgba(192,57,43,.18)' : 'rgba(29,111,120,.14)'; g.fillRect(BX(m - 1.5), by - 12, BX(m + 1.5) - BX(m - 1.5), 24);
+      g.strokeStyle = near ? C.a : C.teal; g.lineWidth = 2; g.beginPath(); g.moveTo(BX(m), by - 12); g.lineTo(BX(m), by + 12); g.stroke();
+      var alt = W < 560 && modes.indexOf(m) % 2; label(g, m.toFixed(1), BX(m), by + (alt ? 40 : 26), near ? C.a : C.teal, 'center');
+    });
+    [0, f0 / 2, f0].forEach(function (f) { label(g, String(f) + (f === f0 ? ' Hz' : ''), BX(f), by + 56, C.muted, 'center'); });
+    if (!isNaN(fr) && fr > 0) { g.fillStyle = risk ? C.a : C.copper; g.beginPath(); g.moveTo(BX(fr), by - 14); g.lineTo(BX(fr) - 7, by - 26); g.lineTo(BX(fr) + 7, by - 26); g.closePath(); g.fill(); }
+    var Xs0 = Xg + Xt + Xrec, gain = (Xs0 + XL) / (Xs0 + XL * (1 - k));
+    var msg = Xc > 0 ? 'Electrical resonance f<sub>er</sub> = <b>' + fer.toFixed(1) + ' Hz</b>; rotor-frame frequency f<sub>r</sub> = <b>' + fr.toFixed(1) + ' Hz</b>. ' : 'No series compensation, so there is no subsynchronous resonance. ';
+    msg += 'Maximum power transfer &times;<b>' + gain.toFixed(2) + '</b> relative to the uncompensated line. ';
+    msg += risk ? '<b style="color:#c0392b">f<sub>r</sub> is within 1.5 Hz of the ' + risk + ' Hz torsional mode: high risk of torsional interaction.</b>' : (Xc > 0 ? '<b style="color:#1d6f78">f<sub>r</sub> is clear of the torsional modes shown.</b>' : '');
+    msg += ' Modes: ' + (f0 === 60 ? 'IEEE First Benchmark Model (60 Hz).' : 'illustrative values for a 50 Hz unit.');
+    return msg;
+  }, false);
+
+  /* ---------- Harmonic parallel resonance ---------- */
+  Demo('ps-hres', function (w) { return w < 560 ? 320 : 320; }, function (g, W, H, d) {
+    var Sb = 100, Ssc = d.s.ssc + d.s.scmva / 0.2, Xs = Sb / Ssc, Rs = Xs / d.s.xr, Xc = Sb / d.s.qc, RL = d.s.pl > 0 ? Sb / d.s.pl : 1e9;
+    var cdiv = function (ar, ai, br, bi) { var m = br * br + bi * bi; return [(ar * br + ai * bi) / m, (ai * br - ar * bi) / m]; };
+    var Yof = function (h, cap) { var zr = Rs, zi = h * Xs, m2 = zr * zr + zi * zi;
+      var yr = zr / m2 + 1 / RL, yi = -zi / m2 + (cap ? h / Xc : 0); return 1 / Math.hypot(yr, yi); };
+    var Z = function (h) { return Yof(h, true); };
+    var Zs = function (h) { return Yof(h, false); };
+    var hmax = 25, peak = 0, hp = 1; for (var h = 1; h <= hmax; h += 0.02) { var z = Z(h); if (z > peak) { peak = z; hp = h; } }
+    var ymax = Math.max(peak * 1.1, Zs(hmax) * 1.2, 0.05);
+    var F = frame(g, 66, 22, W - 88, H - 72, [1, hmax], [0, ymax], { xl: 'Harmonic order h', yl: '|Z| at the bus (pu, 100 MVA base)',
+      xt: [[1, '1'], [5, '5'], [7, '7'], [11, '11'], [13, '13'], [17, '17'], [19, '19'], [23, '23'], [25, '25']],
+      yt: [[0, '0'], [ymax / 2, (ymax / 2).toFixed(ymax < 1 ? 2 : 1)], [ymax, ymax.toFixed(ymax < 1 ? 2 : 1)]] });
+    [5, 7, 11, 13].forEach(function (hh) { g.strokeStyle = 'rgba(181,101,43,.35)'; g.setLineDash([3, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(F.X(hh), 22); g.lineTo(F.X(hh), H - 50); g.stroke(); });
+    g.setLineDash([]);
+    curve(g, Zs, F, 1, hmax, 200, C.muted, 1.5, [5, 4]);
+    curve(g, Z, F, 1, hmax, 600, C.navy, 2.4);
+    g.fillStyle = C.a; g.beginPath(); g.arc(F.X(hp), F.Y(peak), 5, 0, 2 * Math.PI); g.fill();
+    label(g, 'hᵣ = ' + hp.toFixed(2), F.X(hp) + 8, F.Y(peak) + 4, C.a);
+    var lx = W < 560 ? 76 : W - 250; label(g, '— With capacitor bank', lx, 40, C.navy); label(g, '- - Without capacitor', lx, 56, C.muted);
+    var hr = Math.sqrt(Xc / Xs), near = [5, 7, 11, 13].filter(function (x) { return Math.abs(x - hr) < 0.6; })[0];
+    var amp = near ? Z(near) / Zs(near) : null;
+    return 'Total fault level <b>' + Ssc.toFixed(0) + ' MVA</b>' + (d.s.scmva ? ' (condenser adds ' + (d.s.scmva / 0.2).toFixed(0) + ' MVA)' : '') +
+      '; resonant order h<sub>r</sub> = &radic;(S<sub>sc</sub>/Q<sub>c</sub>) = <b>' + hr.toFixed(2) + '</b>, peak |Z| = <b>' + peak.toFixed(2) + ' pu</b>, limited mainly by load damping. ' +
+      (near ? '<b style="color:#c0392b">Close to the ' + near + 'th harmonic: distortion amplified about ' + amp.toFixed(1) + '&times; compared with no capacitor.</b>' :
+        '<b style="color:#1d6f78">Not close to a characteristic harmonic.</b>');
+  }, false);
+
   redrawVisible();
   requestAnimationFrame(loop);
 })();
