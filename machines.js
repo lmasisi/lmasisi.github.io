@@ -28,8 +28,10 @@
   });
 
   /* ---------- canvas helpers ---------- */
+  function innerW(el) { var cs = getComputedStyle(el); return (el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) || 600; }
   function setup(canvas, h) {
-    var w = canvas.parentNode.clientWidth || 600;
+    var w = innerW(canvas.parentNode);
+    canvas.dataset.narrow = w < 560 ? 1 : 0;
     var dpr = window.devicePixelRatio || 1;
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
@@ -105,7 +107,8 @@
   }
   function render(d) {
     if (!visible(d.el)) return;
-    var cx = setup(d.canvas, d.h);
+    var w0 = innerW(d.canvas.parentNode);
+    var cx = setup(d.canvas, typeof d.h === 'function' ? d.h(w0) : d.h);
     var txt = d.draw(cx.g, cx.w, cx.h, d);
     if (d.out) d.out.innerHTML = txt || '';
   }
@@ -120,10 +123,11 @@
   }
 
   /* ---------- 1. Generating AC ---------- */
-  Demo('demo-gen', 300, function (g, W, H, d) {
+  Demo('demo-gen', function (w) { return w < 560 ? 470 : 300; }, function (g, W, H, d) {
+    var N = W < 560;
     var qn = parseInt(d.state.q || '1', 10), gam = 20 * Math.PI / 180;
     var th = 2 * Math.PI * d.t;                 // rotor angle (electrical = mechanical, 2-pole)
-    var cx = Math.min(140, W * 0.22), cy = H / 2, R = Math.min(115, H / 2 - 20);
+    var cx = N ? W / 2 : Math.min(140, W * 0.22), cy = N ? 105 : H / 2, R = N ? 95 : Math.min(115, H / 2 - 20);
     // stator
     g.strokeStyle = C.navy; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
     g.beginPath(); g.arc(cx, cy, R * 0.72, 0, 2 * Math.PI); g.stroke();
@@ -145,7 +149,7 @@
     g.fillStyle = '#fff'; g.font = 'bold 14px sans-serif'; g.textAlign = 'center';
     g.fillText('N', 0, -R * 0.35); g.fillText('S', 0, R * 0.42); g.restore(); g.font = '12px Inter, sans-serif';
     // voltages vs rotor angle
-    var px = cx + R + 50, pw = W - px - 20, py = 22, ph = H - 60;
+    var px = N ? 34 : cx + R + 50, pw = W - px - (N ? 10 : 20), py = N ? 236 : 22, ph = N ? H - py - 40 : H - 60;
     var F = frame(g, px, py, pw, ph, [0, 720], [-3.3, 3.3], { xl: 'Rotor angle (electrical degrees)', title: 'Induced voltages',
       xt: [[0, '0'], [180, '180'], [360, '360'], [540, '540'], [720, '720']] });
     var kd = qn === 1 ? 1 : Math.sin(qn * gam / 2) / (qn * Math.sin(gam / 2));
@@ -165,7 +169,8 @@
   }, true);
 
   /* ---------- 2. Rotating field ---------- */
-  Demo('demo-rot', 320, function (g, W, H, d) {
+  Demo('demo-rot', function (w) { return w < 560 ? 600 : 320; }, function (g, W, H, d) {
+    var N = W < 560;
     var sel = d.state.ph || 'abc', hs = d.state.h || '1';
     var harm = hs === '1' ? [1] : hs === '157' ? [1, 5, 7] : [1, 5, 7, 11, 13];
     var wt = 2 * Math.PI * d.t;
@@ -175,7 +180,7 @@
       var i = cur(k, wt), phi = k * 2 * Math.PI / 3;
       harm.forEach(function (h) { s += i * Math.cos(h * (th - phi)) / h * (h % 4 === 1 ? 1 : -1) * (h === 1 ? 1 : 1); }); }); return s; };
     // stator with resultant arrow
-    var cx = Math.min(120, W * 0.18), cy = H / 2 - 5, R = Math.min(100, H / 2 - 30);
+    var cx = N ? W / 2 : Math.min(120, W * 0.18), cy = N ? 100 : H / 2 - 5, R = N ? 80 : Math.min(100, H / 2 - 30);
     g.strokeStyle = C.navy; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
     for (var k = 0; k < 3; k++) { var a = k * 2 * Math.PI / 3;
       g.strokeStyle = PH[k]; g.lineWidth = act.indexOf(k) >= 0 ? 3 : 1;
@@ -184,24 +189,24 @@
     // fundamental space vector
     var vx = 0, vy = 0; act.forEach(function (k) { var i = cur(k, wt), a = k * 2 * Math.PI / 3; vx += i * Math.cos(a); vy += i * Math.sin(a); });
     arrow(g, cx, cy, cx + vx * R * 0.55, cy - vy * R * 0.55, C.copper, 3);
-    label(g, 'Resultant MMF (fundamental)', cx, H - 8, C.muted, 'center');
+    label(g, 'Resultant MMF (fundamental)', cx, N ? cy + R + 26 : H - 8, C.muted, 'center');
     // MMF vs angle
-    var px = cx + R + 55, pw = (W - px - 30) * 0.62, py = 22, ph = H - 62;
+    var px = N ? 34 : cx + R + 55, pw = N ? W - 44 : (W - px - 30) * 0.62, py = N ? 240 : 22, ph = N ? 150 : H - 62;
     var F = frame(g, px, py, pw, ph, [0, 360], [-2.2, 2.2], { xl: 'Position around air gap (degrees)', title: 'Air-gap MMF',
       xt: [[0, '0'], [90, '90'], [180, '180'], [270, '270'], [360, '360']] });
     curve(g, function (x) { return mmf(x * Math.PI / 180); }, F, 0, 360, 360, C.navy, 2.2);
     // currents vs time
-    var tx = px + pw + 30, tw = W - tx - 15;
-    var F2 = frame(g, tx, py, tw, ph, [0, 1], [-1.2, 1.2], { xl: 'Time (cycles)', title: 'Phase currents', xt: [[0, '0'], [1, '1']] });
+    var tx = N ? 34 : px + pw + 30, tw = N ? W - 44 : W - tx - 15, ty = N ? py + ph + 62 : py, th2 = N ? 120 : ph;
+    var F2 = frame(g, tx, ty, tw, th2, [0, 1], [-1.2, 1.2], { xl: 'Time (cycles)', title: 'Phase currents', xt: [[0, '0'], [1, '1']] });
     for (k = 0; k < 3; k++) if (act.indexOf(k) >= 0) (function (k) { curve(g, function (x) { return cur(k, 2 * Math.PI * x); }, F2, 0, 1, 100, PH[k], 2); })(k);
-    var tc = d.t % 1; g.strokeStyle = C.navy; g.lineWidth = 1; g.beginPath(); g.moveTo(F2.X(tc), py); g.lineTo(F2.X(tc), py + ph); g.stroke();
+    var tc = d.t % 1; g.strokeStyle = C.navy; g.lineWidth = 1; g.beginPath(); g.moveTo(F2.X(tc), ty); g.lineTo(F2.X(tc), ty + th2); g.stroke();
     return (act.length === 3 ? 'Balanced three-phase currents: the MMF has constant amplitude and <b>rotates</b>.' :
       'Single phase: the MMF is fixed in space and <b>pulsates</b>.') + ' Space harmonics: <b>' + harm.join(', ') + '</b>' +
       (harm.length > 1 && act.length === 3 ? ' (the 5th and 11th rotate backwards; the 7th and 13th forwards).' : '');
   }, true);
 
   /* ---------- 3. DC machine ---------- */
-  Demo('demo-dc', 300, function (g, W, H, d) {
+  Demo('demo-dc', function (w) { return w < 560 ? 270 : 300; }, function (g, W, H, d) {
     var va = d.s.va, kf = d.s.kf, Ra = 0.05, Rs = 0.03;
     var F = frame(g, 60, 20, W - 90, H - 70, [0, 2.5], [0, 2.4], { xl: 'Torque (pu)', yl: 'Speed (pu)',
       xt: [[0, '0'], [0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2'], [2.5, '2.5']], yt: [[0, '0'], [1, '1'], [2, '2']] });
@@ -215,7 +220,8 @@
   }, false);
 
   /* ---------- 4. Synchronous power-angle ---------- */
-  Demo('demo-sync', 320, function (g, W, H, d) {
+  Demo('demo-sync', function (w) { return w < 560 ? 490 : 320; }, function (g, W, H, d) {
+    var N = W < 560;
     var E = d.s.ef, dl = d.s.dl * Math.PI / 180, X = d.s.xs, V = 1;
     // phasors (generator): E = V + jX I  => I = (E - V)/(jX)
     var Er = E * Math.cos(dl), Ei = E * Math.sin(dl);
@@ -225,7 +231,7 @@
     // phasor diagram (auto-scaled to stay inside its box)
     var Im = Math.hypot(Ir, Ii), ks = Im > 1.2 ? 1.2 / Im : 0.9, Jr = Ir * ks, Ji = Ii * ks;
     var top = Math.max(Ei, Ji, 0.3), bot = Math.min(Ei, Ji, 0), left = Math.min(Er, Jr, 0), right = Math.max(Er, Jr, V);
-    var bw = W * 0.38, sc = Math.min(110, (H - 60) / (top - bot + 0.2), (bw - 40) / (right - left + 0.3));
+    var bw = N ? W : W * 0.38, bh = N ? 210 : H, sc = Math.min(110, (bh - 60) / (top - bot + 0.2), (bw - 40) / (right - left + 0.3));
     var ox = 30 - left * sc, oy = 34 + top * sc;
     var P2 = function (r, i) { return [ox + r * sc, oy - i * sc]; };
     g.strokeStyle = C.grid; g.beginPath(); g.moveTo(ox + left * sc - 10, oy); g.lineTo(ox + right * sc + 10, oy); g.stroke();
@@ -236,9 +242,9 @@
     arrow(g, ox, oy, ia[0], ia[1], C.c, 2); label(g, 'I', ia[0] + 5, ia[1] + 4, C.c);
     label(g, 'Phasor diagram (I not to scale)', bw / 2, 16, C.navy, 'center');
     // P-delta curve
-    var px = bw + 50, pww = W - px - 20;
+    var px = N ? 46 : bw + 50, pww = W - px - (N ? 12 : 20), py2 = N ? 236 : 22, ph2 = N ? H - py2 - 48 : H - 70;
     var Pm = 2.2;
-    var F = frame(g, px, 22, pww, H - 70, [-60, 180], [-Pm, Pm], { xl: 'Load angle δ (degrees)', yl: 'P (pu)', title: 'Power–angle curve',
+    var F = frame(g, px, py2, pww, ph2, [-60, 180], [-Pm, Pm], { xl: 'Load angle δ (degrees)', yl: 'P (pu)', title: 'Power–angle curve',
       xt: [[-60, '-60'], [0, '0'], [90, '90'], [180, '180']], yt: [[-2, '-2'], [0, '0'], [2, '2']] });
     curve(g, function (x) { return V * E * Math.sin(x * Math.PI / 180) / X; }, F, -60, 180, 200, C.copper, 2.2);
     g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(d.s.dl), F.Y(P), 5, 0, 2 * Math.PI); g.fill();
@@ -249,7 +255,7 @@
   }, false);
 
   /* ---------- 5. Induction torque-speed ---------- */
-  Demo('demo-im', 330, function (g, W, H, d) {
+  Demo('demo-im', function (w) { return w < 560 ? 300 : 330; }, function (g, W, H, d) {
     var f = d.s.f, vf = d.s.vf, vpu = vf ? Math.min(1, f / 50) * (d.s.v) : d.s.v;
     var Vph = 400 / Math.sqrt(3) * vpu, p = 4, ws = 4 * Math.PI * f / p, ns = 120 * f / p;
     var R1 = 0.3, R2 = 0.4 * d.s.r2, k = f / 50, X1 = 0.8 * k, X2 = 0.8 * k, Xm = 25 * k;
@@ -281,21 +287,23 @@
   }, false);
 
   /* ---------- 6. Reluctance and PM torque ---------- */
-  Demo('demo-rel', 300, function (g, W, H, d) {
+  Demo('demo-rel', function (w) { return w < 560 ? 310 : 300; }, function (g, W, H, d) {
     var lm = d.s.lm, sal = d.s.sal, I = d.s.ii, Ld = 0.25, Lq = Ld * sal;
     var Tm = function (b) { return lm * I * Math.cos(b); };
     var Tr = function (b) { return (Ld - Lq) * (-I * Math.sin(b)) * (I * Math.cos(b)); };
     var Tt = function (b) { return Tm(b) + Tr(b); };
     var best = 0, bv = -1e9; for (var a = 0; a <= 90; a += 0.5) { var v = Tt(a * Math.PI / 180); if (v > bv) { bv = v; best = a; } }
     var ymax = Math.max(0.5, 1.15 * bv, 1.1 * lm * I, 1.1 * Math.abs(Lq - Ld) * I * I / 2);
-    var F = frame(g, 60, 20, W - 90, H - 70, [0, 90], [-0.1 * ymax, ymax], { xl: 'Current angle β from q-axis (degrees)', yl: 'Torque (pu)',
+    var nr = W < 560;
+    var F = frame(g, 60, 20, W - (nr ? 70 : 90), H - (nr ? 92 : 70), [0, 90], [-0.1 * ymax, ymax], { xl: 'Current angle β from q-axis (degrees)', yl: 'Torque (pu)',
       xt: [[0, '0'], [15, '15'], [30, '30'], [45, '45'], [60, '60'], [75, '75'], [90, '90']] });
     var R = function (fn) { return function (x) { return fn(x * Math.PI / 180); }; };
     curve(g, R(Tm), F, 0, 90, 180, C.teal, 2, [6, 4]);
     curve(g, R(Tr), F, 0, 90, 180, C.c, 2, [6, 4]);
     curve(g, R(Tt), F, 0, 90, 180, C.copper, 3);
     g.fillStyle = C.navy; g.beginPath(); g.arc(F.X(best), F.Y(bv), 5, 0, 2 * Math.PI); g.fill();
-    var lx = W - 210; label(g, '— Total', lx, 40, C.copper); label(g, '- - Magnet torque', lx, 58, C.teal); label(g, '- - Reluctance torque', lx, 76, C.c);
+    if (nr) { var ly = H - 8; label(g, '— Total', 20, ly, C.copper); label(g, '- - Magnet', 20 + (W - 40) * 0.3, ly, C.teal); label(g, '- - Reluctance', 20 + (W - 40) * 0.62, ly, C.c); }
+    else { var lx = W - 210; label(g, '— Total', lx, 40, C.copper); label(g, '- - Magnet torque', lx, 58, C.teal); label(g, '- - Reluctance torque', lx, 76, C.c); }
     var kind = lm === 0 ? 'synchronous reluctance machine' : sal <= 1.05 ? 'surface PM machine' : 'interior PM / PM-assisted SynRM';
     return 'Behaves as ' + (kind.charAt(0) === 'i' ? 'an' : 'a') + ' <b>' + kind + '</b>. MTPA angle β = <b>' + best.toFixed(1) + '&deg;</b>, peak torque <b>' + bv.toFixed(2) +
       ' pu</b>. Lowering &lambda;<sub>m</sub> mimics reducing the magnetisation state of a variable-flux machine.';

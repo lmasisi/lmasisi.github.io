@@ -196,6 +196,46 @@
   .dsl span{min-width:34px;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
   .demo-out{margin-top:10px;font-size:.88rem;color:var(--ink-soft);background:var(--bg);border-radius:6px;padding:9px 12px}
   @media (max-width:900px){.em-layout{grid-template-columns:1fr}.em-sidenav{position:static;flex-direction:row;flex-wrap:wrap;border-left:none;gap:4px}.em-sn{border:1px solid var(--line);border-radius:6px;margin:0}.em-sn.on{border-color:var(--copper)}}
+  /* Mobile refinements */
+  @media (max-width:720px){
+    body{font-size:15.5px}
+    section{padding:44px 0}
+    .js-tabs footer.panel.active{padding:44px 0}
+    .wrap{padding:0 18px}
+    .hero .wrap{padding-top:44px;padding-bottom:48px;gap:28px}
+    .hero p.lead{font-size:1.02rem}
+    .hero-cta .btn{flex:1 1 100%;text-align:center}
+    nav ul.open{gap:0;padding:8px 18px 14px;box-shadow:0 10px 24px rgba(15,42,68,.12)}
+    nav ul.open li a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-size:1rem}
+    nav ul.open li:last-child a{border-bottom:none}
+    nav a.current{border-bottom-width:1px}
+    .grid{gap:14px;margin-top:24px}
+    .card{padding:20px}
+    .theme{padding:32px 0;gap:14px}
+    .theme-head .num{font-size:2rem}
+    .theme-head h3{font-size:1.3rem}
+    .cap-grid{gap:10px}
+    .cap{padding:14px}
+    .cap-val{font-size:1.35rem}
+    .lab-grid{gap:14px}
+    .em-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:22px -18px 18px;padding:0 18px}
+    .em-tabs::-webkit-scrollbar,.em-sidenav::-webkit-scrollbar{display:none}
+    .em-tab{white-space:nowrap;flex:0 0 auto}
+    .em-layout{gap:18px}
+    .em-sidenav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px}
+    .em-sn{white-space:nowrap;flex:0 0 auto;padding:7px 12px}
+    .em-h{font-size:1.3rem}
+    .eq{font-size:.92rem}
+    .em-table{display:block;overflow-x:auto}
+    .demo{padding:12px;margin-left:-6px;margin-right:-6px}
+    .demo-ctrl{gap:8px}
+    .dsl{width:100%;justify-content:space-between}
+    .dsl input[type=range]{flex:1;width:auto}
+    .dbtn{padding:8px 11px}
+    .pub-list{padding-left:18px;font-size:.9rem}
+    .site-footer{padding:20px 0;font-size:.9rem}
+  }
+
   /* Tabbed navigation */
   .js-tabs .panel{display:none}
   .js-tabs .panel.active{display:block;animation:fadein .35s ease}
@@ -794,6 +834,6 @@
     window.addEventListener('hashchange',route); route();
   })();
 </script>
-<script src="machines.js?v=2" defer></script>
+<script src="machines.js?v=4" defer></script>
 </body>
 </html>
